@@ -1,0 +1,49 @@
+# The ten steps every problem goes through, in this order. Words: lang/*/page.toml [step.<id>].
+# The same ten places as STEPS in Algorithms and System Design, with names of their own.
+# shared = what the step shares with other problems:
+#   detail   the fields, files and commands         (detail-<id>, kb/details.toml)
+#   term     the words you will hear                (term-<id>, kb/terms.toml)
+#   how      how to do this step in any problem     (how-<step>)
+#   feature  the feature of Claude that solves it   (f-<id>, kb/features.toml)
+# own = the problem has an address of its own here: <problem>-<step>.
+order = ["details", "terms", "budget", "feature", "where", "loop", "cond", "code", "cost", "talk"]
+
+[details]
+shared = ["detail"]
+own = false
+
+[terms]
+shared = ["term"]
+own = false
+
+[budget]
+shared = ["how"]
+own = true
+
+[feature]
+shared = ["how", "feature"]
+own = true
+
+[where]
+shared = ["how"]
+own = true
+
+[loop]
+shared = ["how"]
+own = true
+
+[cond]
+shared = []
+own = true
+
+[code]
+shared = []
+own = true
+
+[cost]
+shared = ["how"]
+own = true
+
+[talk]
+shared = []
+own = true

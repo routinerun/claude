@@ -1,0 +1,31 @@
+# The features of Claude a problem comes down to. Words: lang/*/features.toml. surface = where it lives.
+[project]
+surface = "app"
+[connectors]
+surface = "app"
+[messages]
+surface = "api"
+[structured-outputs]
+surface = "api"
+[effort]
+surface = "api"
+[batch]
+surface = "api"
+[streaming]
+surface = "api"
+[client-tools]
+surface = "api"
+[web-search]
+surface = "api"
+[prompt-caching]
+surface = "api"
+[skills]
+surface = "api"
+[claude-md]
+surface = "code"
+[permissions]
+surface = "code"
+[hooks]
+surface = "code"
+[subagents]
+surface = "code"

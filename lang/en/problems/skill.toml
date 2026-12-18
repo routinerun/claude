@@ -1,0 +1,48 @@
+title = "A procedure Claude needs only now and then"
+text = "Our finance assistant on the API knows {b:20 procedures}: checking invoices, closing the month, VAT rules. We put {t:all of them into the system prompt}, {b:about 4,000 tokens each}. A request {t:needs one of them at most}, often none. The invoice check is a list of steps and a tax table, {s-every:used a few times a day}."
+
+[budget]
+always = "20 procedures of 4,000 tokens, all in the system prompt. How many tokens does every request carry?"
+why = "80,000 tokens in every request, mostly unused. A skill keeps only its name and description in context until it is needed."
+
+[feature]
+why = "A procedure needed now and then, one of many: a skill. Claude sees the short description, and loads the steps and files only for the task that needs them."
+
+[where]
+why = "A skill is a folder with SKILL.md and its files, loaded on demand. The system prompt is what we want to empty; CLAUDE.md is Claude Code's; a tool definition is for a function."
+
+[loop]
+steps = ["Claude sees the name and description of every skill.", "A request about an invoice matches the description of invoice-check.", "Claude loads SKILL.md, then tax.md when it needs it.", "It follows the steps and answers."]
+why = "Three levels: description always, body when used, files when the body points to them ({fact:skill-meta})."
+
+[cond]
+description-match = "When the request matches what the description says the skill is for."
+always = "Always: every skill is loaded in every request."
+name-said = "Only when the user types the name of the skill."
+first-request = "Only in the first request of a conversation."
+why = "Claude picks a skill by its description, so the description must say what it does and when to use it."
+
+[code]
+why = "The name follows the rules: {fact:skill-name}. A space, a capital, an underscore or a reserved word and the skill is refused."
+
+[cost]
+idle = "With 20 skills, about how many tokens sit in every request before any skill is used ({fact:skill-meta})?"
+why = "20 × 100 = 2,000 tokens instead of 80,000. The body of one skill is paid only in the requests that use it."
+
+[talk.why]
+q = "Why not keep one long system prompt and cache it?"
+a = "The cache makes the repeat cheaper, but the 80,000 tokens still fill the context and compete for attention. A skill keeps the context for the task."
+[talk.trade-off]
+q = "When is a skill the wrong choice?"
+a = "When the instruction is needed in nearly every request. Then it belongs in the system prompt, read every time anyway."
+[talk.failure]
+q = "Claude does not use the skill when it should. What do you change?"
+a = "The description: say what it does and when to use it, in the words a user would type. It is the only part Claude sees before choosing."
+[talk.measure]
+q = "How do you know the skills pay off?"
+a = "Input tokens per request before and after, and how often each skill is loaded on the requests it should serve."
+
+[swap.every]
+from = "used a few times a day"
+to = "needed in nearly every request"
+why = "Then the load-on-demand saves nothing: put it in the system prompt, and cache it."

@@ -1,0 +1,48 @@
+title = "I explain my project to Claude in every chat"
+text = "I run marketing for a small app, Lumen. Every time I open a new chat in the Claude app, I {t:paste the same 1,200-token brief} about the product and our tone, and attach {t:the same three files}: features, pricing, FAQ. Last week Claude {s-team:invented a price} in a chat where I forgot the files. I do it about {b:8 times a week}, alone, on the app, no code."
+
+[budget]
+pasted = "The brief is 1,200 tokens, pasted 8 times a week. How many tokens a week do you paste by hand?"
+why = "8 × 1,200 = 9,600 tokens a week, plus the three files each time. In a Project you write them once, and every chat starts with them."
+
+[feature]
+why = "The same instructions and the same files in every chat of the app: that is what a Project is for. No code, and it is in the app you already use."
+
+[where]
+why = "A Project in the Claude app holds instructions and files for all its chats. A message in a chat is gone in the next one. CLAUDE.md is for Claude Code in a repository, the system prompt is for the API: neither is the app."
+
+[loop]
+steps = ["You open a new chat inside the Lumen project.", "The app puts the project instructions in front of the conversation.", "You ask your question.", "Claude reads the project files it needs and answers."]
+why = "You do not paste anything: the project does it at the start of every chat. The files are there for Claude to read when a question needs them."
+
+[cond]
+every-chat = "The instructions apply in every chat of the project, from the first message."
+only-asked = "Claude reads the instructions only when you mention the project."
+first-chat = "The instructions apply only in the first chat after you save them."
+new-files = "The instructions apply only when you add new files."
+why = "Project instructions are not a hint that may or may not be read: every chat in the project starts with them."
+
+[code]
+why = "The line that stops invented prices: if the files do not say it, Claude says so. \"Answer from what you know\" brings back the problem; asking you every time brings back the pasting."
+
+[cost]
+clients = "Now you want one project per client: 8 clients. On the free plan ({fact:projects-free}), how many clients are left without a project?"
+why = "8 − 5 = 3. Either merge small clients into one project, or move to a paid plan. Check the limit before you plan around it: it is a fact that changes."
+
+[talk.why]
+q = "Why not keep a text file with the brief and paste it each time?"
+a = "It works until the day you forget, which is the day Claude invented a price. A Project removes the step you forget. It also keeps the files next to the instructions."
+[talk.trade-off]
+q = "One big project for everything, or one per client?"
+a = "One per client keeps facts from mixing: the price of one client will not show up for another. One big project is simpler but its files compete for attention."
+[talk.failure]
+q = "Claude still makes up a date that is not in the files. What now?"
+a = "Check that the instruction says what to do when the files are silent, and that the file with dates is in the project. Then ask for the section it used, so you can see where it went wrong."
+[talk.measure]
+q = "How do you know the project helped?"
+a = "Count the chats a week where you had to correct a fact or paste something. Before: most of them. After: few, and each one points to a missing file or line."
+
+[swap.team]
+from = "invented a price"
+to = "the whole engineering team should get the same rules in their repository"
+why = "Then it is not the app any more: rules for a repository that Claude Code reads are CLAUDE.md, committed with the code."

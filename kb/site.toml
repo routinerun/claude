@@ -1,0 +1,5 @@
+# Where the page lives, and the sync server: github.com/routinerun/learn-sync. One sync code serves every section.
+url = "https://learn.routinerun.com/claude"
+sync = "https://sync.routinerun.com"
+key = "claude"
+privacy = "https://learn.routinerun.com/algorithms/privacy/"

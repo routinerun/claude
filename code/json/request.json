@@ -1,0 +1,22 @@
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 1024,
+  "messages": [
+    {"role": "user", "content": "Take the order out of this email:\n\nHi, it's Mila from Cafe Nord. Please send 4 boxes of oat milk (SKU OAT-1L) and 2 of the dark roast (SKU DR-500) by Friday the 22nd."}
+  ],
+  "output_config": {
+    "format": {
+      "type": "json_schema",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "customer": {"type": "string"},
+          "items": {"type": "array", "items": {"type": "object", "properties": {"sku": {"type": "string"}, "qty": {"type": "integer"}}, "required": ["sku", "qty"], "additionalProperties": false}},
+          "deliver_by": {"type": "string", "format": "date"}
+        },
+        "required": ["customer", "items", "deliver_by"],
+        "additionalProperties": false
+      }
+    }
+  }
+}

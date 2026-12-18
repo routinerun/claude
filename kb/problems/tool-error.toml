@@ -1,0 +1,12 @@
+level = "medium"
+main = "client-tools"
+details = ["tool-result-block", "is-error", "messages"]
+terms = ["parallel-calls", "tool-call"]
+estimates = [{ id = "blocks", answer = 3, unit = "n" }]
+where = { right = "your-code", options = ["your-code", "tool-definition", "api-system", "api-request"] }
+cond = { right = "raised", options = ["raised", "empty", "slow", "unknown-tool"] }
+code = { file = "fix.py", lang = "python", run = true, gap = "                results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id, \"content\": f\"Error: {e}\", \"is_error\": True})", wrong = ["                continue", "                raise", "                results.append({\"type\": \"tool_result\", \"tool_use_id\": block.id, \"content\": f\"Error: {e}\"})"] }
+cost = [{ id = "day", unit = "usd", calc = "1000 / 10 * 2 * 1000 * opus_in / 1e6", wrong = ["1000 * 2 * 1000 * opus_in / 1e6", "1000 / 10 * 1000 * opus_in / 1e6", "1000 / 10 * 2 * 1000 * opus_out / 1e6"] }]
+
+[swaps]
+order = { fits = true }

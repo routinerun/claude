@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="page.title"></title>
+<meta name="description" data-t-content="page.description">
+<meta property="og:title" data-t-content="page.title"><meta property="og:description" data-t-content="page.description">
+<link rel="icon" type="image/png" href="https://learn.routinerun.com/favicon.png"><link rel="apple-touch-icon" href="https://learn.routinerun.com/apple-touch-icon.png">
+<!--{{head}}-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Onest:wght@400;500;600;700;800&display=swap">
+<style>/*{{style}}*/</style>
+</head>
+<body>
+<header><div class="wrap">
+  <span class="crumb"><a class="up" href="https://learn.routinerun.com/" data-t-title="foot.up">learn</a><span class="soft" aria-hidden="true">/</span><a class="logo" href="#learn" data-t="nav.home"></a></span>
+  <nav data-t-aria-label="nav.label">
+    <a href="#learn" data-t="nav.learn"></a><a href="#check" data-t="nav.check"></a><a href="#features" data-t="nav.features"></a><a href="#terms" data-t="nav.terms"></a><a href="#facts" data-t="nav.facts"></a>
+  </nav>
+</div></header>
+<main>
+<section id="v-learn"><div class="wrap band">
+  <h1 data-t="nav.learn"></h1><p class="lead" data-t="learn.intro"></p><p class="small soft indep" data-t="learn.independent"></p>
+  <div id="today"></div>
+  <h2 class="gap" data-t="learn.path"></h2><p class="lead" data-t="learn.pathnote"></p>
+  <ol id="path" class="path"></ol>
+  <section id="progress">
+    <h2 data-t="copy.title"></h2><p class="lead" data-t="copy.note"></p>
+    <p class="small soft" id="c-last"></p>
+    <p class="tools"><button class="btn main" id="c-share" data-t="copy.share"></button><button class="btn" id="c-save" data-t="copy.save"></button><button class="btn" id="c-copy" data-t="copy.copy"></button></p>
+    <details id="c-load"><summary data-t="copy.load"></summary>
+      <p data-t="copy.loadnote"></p>
+      <p class="tools"><label class="btn"><span data-t="copy.file"></span><input type="file" id="c-file" accept=".txt,.md,.json,text/*" hidden></label></p>
+      <textarea id="c-text" data-t-placeholder="copy.paste"></textarea>
+      <p class="tools"><button class="btn" id="c-go" data-t="copy.go"></button></p>
+    </details>
+    <div id="c-say" aria-live="polite"></div>
+    <div id="sync"></div>
+  </section>
+</div></section>
+<section id="v-one"><div class="wrap band one" id="one"></div></section>
+<section id="v-check"><div class="wrap band cards">
+  <h1 id="k-title"></h1>
+  <div id="k-now"></div>
+  <details id="k-all" hidden><summary data-t="check.all"></summary><ul id="k-list"></ul></details>
+</div></section>
+<section id="v-features"><div class="wrap band" id="features"></div></section>
+<section id="v-terms"><div class="wrap band" id="terms"></div></section>
+<section id="v-facts"><div class="wrap band" id="facts"></div></section>
+</main>
+<footer><div class="wrap">
+  <p class="tools"><select id="lang" data-t-aria-label="foot.lang"><option value="en">English</option><option value="ru">Русский</option></select><button class="btn flat" id="theme" data-t-aria-label="foot.theme"></button></p>
+  <p class="small soft" data-t="foot.method"></p>
+  <p class="small soft" data-t="foot.own"></p>
+  <p class="small soft"><a href="https://platform.claude.com/docs" data-t="foot.docs" rel="noopener"></a></p>
+  <p class="small soft"><a href="https://github.com/routinerun/claude" data-t="foot.code"></a></p>
+</div></footer>
+<script>
+const D = /*{{data}}*/null;
+/*{{core}}*/
+/*{{app}}*/
+</script>
+</body>
+</html>

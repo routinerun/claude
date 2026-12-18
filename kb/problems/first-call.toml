@@ -1,0 +1,12 @@
+level = "easy"
+main = "messages"
+details = ["model", "max-tokens", "messages", "stop-reason", "usage"]
+terms = ["token", "input-output"]
+estimates = [{ id = "article", answer = 4000, unit = "tok" }]
+where = { right = "your-code", options = ["app-chat", "your-code", "api-system", "tool-definition"] }
+cond = { right = "max-tokens", options = ["max-tokens", "end-turn", "zero-output", "empty-content"] }
+code = { file = "summary.py", lang = "python", gap = "if response.stop_reason == \"max_tokens\":", wrong = ["if response.stop_reason == \"end_turn\":", "if response.usage.output_tokens == 0:", "if not response.content:"] }
+cost = [{ id = "day", unit = "usd", calc = "10000 * (3000 * opus_in + 200 * opus_out) / 1e6", wrong = ["10000 * 3200 * opus_in / 1e6", "10000 * (3000 * opus_out + 200 * opus_in) / 1e6", "(3000 * opus_in + 200 * opus_out) / 1e6"] }]
+
+[swaps]
+live = { fits = false }

@@ -1,0 +1,12 @@
+level = "medium"
+main = "hooks"
+details = ["hook-exit-code", "settings-json"]
+terms = ["hook-event", "permission-mode"]
+estimates = [{ id = "runs", answer = 300, unit = "n" }]
+where = { right = "hook-script", options = ["claude-md", "hook-script", "settings-json", "skill-folder"] }
+cond = { right = "exit-2", options = ["exit-2", "exit-1", "stdout", "exit-0"] }
+code = { file = "no-wipe.sh", lang = "bash", gap = "  exit 2", wrong = ["  exit 1", "  exit 0", "  echo \"deny\""] }
+cost = [{ id = "day", unit = "min", calc = "300 * 1.2 / 60", wrong = ["300 * 1.2", "300 / 1.2 / 60", "1.2 * 60"] }]
+
+[swaps]
+format = { fits = false }

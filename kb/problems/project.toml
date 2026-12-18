@@ -1,0 +1,16 @@
+# Facts of one problem, no words. Its words: lang/<language>/problems/project.toml.
+level = "easy"
+main = "project"
+details = ["project-instructions", "project-files"]
+terms = ["context-window", "knowledge-base"]
+# the estimates of the budget step: answer in unit, the wrong options are ×0.01, ×0.1, ×10, ×100 of it
+estimates = [{ id = "pasted", answer = 9600, unit = "tok" }]
+where = { right = "app-project", options = ["app-chat", "app-project", "claude-md", "api-system"] }
+cond = { right = "every-chat", options = ["every-chat", "only-asked", "first-chat", "new-files"] }
+# the file the code step shows, the line the check leaves out, and lines that look right but are not
+code = { file = "instructions.md", lang = "markdown", gap = "- If the files do not say it, say you do not know. Do not guess prices or dates.", wrong = ["- If the files do not say it, answer from what you know.", "- Ask me for the facts at the start of every chat.", "- Read the files only when I say \"check the files\"."] }
+# sums of the cost step over the numbers of kb/facts.toml: the answer and three wrong sums
+cost = [{ id = "clients", unit = "n", calc = "8 - projects_free", wrong = ["8", "projects_free", "8 + projects_free"] }]
+
+[swaps]
+team = { fits = false }

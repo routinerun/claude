@@ -1,0 +1,12 @@
+level = "easy"
+main = "permissions"
+details = ["settings-json", "permission-rule"]
+terms = ["permission-mode"]
+estimates = [{ id = "prompts", answer = 75, unit = "n" }]
+where = { right = "settings-json", options = ["claude-md", "settings-json", "hook-script", "app-project"] }
+cond = { right = "deny-first", options = ["deny-first", "allow-first", "mode-wins", "last-wins"] }
+code = { file = "settings.json", lang = "json", gap = "    \"deny\": [\"Bash(git push *)\"]", wrong = ["    \"ask\": [\"Bash(git push *)\"]", "    \"allow\": [\"Bash(git push --dry-run)\"]", "    \"defaultMode\": \"plan\""] }
+cost = [{ id = "week", unit = "min", calc = "25 * 3 * 10 * 5 / 60", wrong = ["25 * 10 / 60", "25 * 3 * 5 / 60", "25 * 3 * 10 * 5 / 3600"] }]
+
+[swaps]
+ask = { fits = false }

@@ -1,0 +1,38 @@
+# The words you will hear. step = the step where you need it first. Words: lang/*/terms.toml.
+# The ids agent-loop, tool-call and context-window are shared with the AI agents section.
+[token]
+step = "budget"
+[context-window]
+step = "budget"
+[input-output]
+step = "cost"
+[prompt-prefix]
+step = "feature"
+[cache-hit]
+step = "cond"
+[cache-ttl]
+step = "budget"
+[agent-loop]
+step = "loop"
+[tool-call]
+step = "loop"
+[client-tool]
+step = "where"
+[server-tool]
+step = "where"
+[parallel-calls]
+step = "loop"
+[json-schema]
+step = "code"
+[progressive-disclosure]
+step = "feature"
+[memory-file]
+step = "where"
+[permission-mode]
+step = "cond"
+[hook-event]
+step = "loop"
+[cost-per-task]
+step = "cost"
+[knowledge-base]
+step = "where"

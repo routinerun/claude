@@ -1,0 +1,91 @@
+# name = the feature, idea = what it does, signs = the words of a problem that point to it, why = why it works.
+
+[project]
+name = "Project"
+idea = "A workspace in the Claude app with standing instructions and files. Every chat in it starts with them."
+signs = "I explain the same thing in every chat; the same documents again and again; for me or a small team in the app."
+why = "The instructions and files are put in front of every chat by the app, so you stop pasting them."
+
+[connectors]
+name = "Connector"
+idea = "Lets the Claude app read and act in another service, like a drive or a calendar, through MCP."
+signs = "Claude should look at my files there; it should see my calendar; without copying it in."
+why = "Claude asks the service for what it needs at the moment, so the data stays where it lives and is current."
+
+[messages]
+name = "Messages API call"
+idea = "One request to POST /v1/messages: a model, a limit on output, the messages. One response: content blocks, stop_reason, usage."
+signs = "From my code; one question, one answer; summarize, translate, classify one thing."
+why = "It is the one door every API feature goes through: tools, caching and output formats are fields of this same request."
+
+[structured-outputs]
+name = "Structured outputs"
+idea = "The answer follows your JSON Schema: valid JSON, every required field, the right types."
+signs = "Strictly JSON; another program reads the answer; a field is missing sometimes; parsing breaks."
+why = "The schema is compiled into a grammar the model writes within, so the answer cannot leave it, except on refusal or max_tokens."
+
+[effort]
+name = "Effort"
+idea = "How much the model thinks and writes for a request: low, medium, high, xhigh, max."
+signs = "The answer is simple but the bill is big; too slow for an easy task; a hard task gets a shallow answer."
+why = "Effort trades thoroughness for tokens inside one model. Easy work at low effort often loses nothing."
+
+[batch]
+name = "Batch API"
+idea = "Send many requests at once and get the answers within 24 hours, at half the price."
+signs = "Thousands of items; by morning; nobody waits for the answer."
+why = "Work that can wait fills the spare capacity, and you pay half for it."
+
+[streaming]
+name = "Streaming"
+idea = "The answer comes in pieces as it is written, not all at once at the end."
+signs = "The user watches the answer appear; a long answer; the request times out."
+why = "The first words arrive in a second, and a long answer does not hit the time limit of one HTTP response."
+
+[client-tools]
+name = "Client tools"
+idea = "You describe your functions; Claude asks to call one; your code runs it and sends the result back; again, until Claude answers."
+signs = "Claude must use my function, my database, my API; it needs data it does not have."
+why = "The model decides what to call and with which arguments, your code decides how, and you keep control of every call."
+
+[web-search]
+name = "Web search tool"
+idea = "A server tool: Anthropic runs the search and puts the results into the answer, with sources."
+signs = "Fresh news; today; information after the training of the model; with links."
+why = "The search runs on Anthropic's side within the same request, so you write no loop and no search code."
+
+[prompt-caching]
+name = "Prompt caching"
+idea = "The same beginning of a request is stored for minutes; the next request reads it for a fraction of the price."
+signs = "The same long system prompt; the same documents in every request; many requests a minute; the bill is mostly input."
+why = "Reading a stored prefix costs far less than processing it again, and it is faster."
+
+[skills]
+name = "Skill"
+idea = "A folder with SKILL.md and files: a procedure Claude loads only when a task needs it."
+signs = "A procedure needed now and then, not in every request; many such procedures; the prompt is getting huge."
+why = "Only the name and description sit in the context; the body and files load when they are needed, so 20 skills cost little."
+
+[claude-md]
+name = "CLAUDE.md"
+idea = "A file in the repository that Claude Code reads at the start of every session: commands, rules, layout."
+signs = "Claude Code does not know how we build or test; I repeat the same project rules; for the whole team."
+why = "It lives in the repository, so everyone gets the same instructions, and it changes with the code."
+
+[permissions]
+name = "Permission rules"
+idea = "allow, ask and deny rules in .claude/settings.json: which tools and commands run without asking, and which never."
+signs = "Let it run the tests itself; never let it push; stop asking me every time."
+why = "The rules are enforced by Claude Code, not asked of the model, and deny wins over everything."
+
+[hooks]
+name = "Hooks"
+idea = "Your commands that Claude Code runs on events: before a tool, after a tool, at the end of a session."
+signs = "After every edit; always, without asking the model; block a dangerous command; run the formatter."
+why = "A hook is code on an event: it runs every time, and a PreToolUse hook can stop the call."
+
+[subagents]
+name = "Subagents"
+idea = "Helpers with their own prompt, tools and context; they do one job and return only the result."
+signs = "A separate reviewer; must not edit anything; the main conversation fills up with search results."
+why = "Their own context keeps the long work out of the main one, and their own tools limit what they can do."

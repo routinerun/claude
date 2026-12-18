@@ -1,0 +1,9 @@
+{
+  "model": "claude-opus-5-5",
+  "max_tokens": 2048,
+  "output_config": {"effort": "low"},
+  "system": "Sort the support ticket into one of: billing, bug, how-to, other. Answer with the one word only.",
+  "messages": [
+    {"role": "user", "content": "I was charged twice for March, please refund one."}
+  ]
+}

@@ -1,0 +1,12 @@
+level = "medium"
+main = "skills"
+details = ["skill-md"]
+terms = ["progressive-disclosure", "context-window"]
+estimates = [{ id = "always", answer = 80000, unit = "tok" }]
+where = { right = "skill-folder", options = ["api-system", "skill-folder", "claude-md", "tool-definition"] }
+cond = { right = "description-match", options = ["description-match", "always", "name-said", "first-request"] }
+code = { file = "SKILL.md", lang = "markdown", gap = "name: invoice-check", wrong = ["name: Invoice Check", "name: claude-invoice-check", "name: invoice_check"] }
+cost = [{ id = "idle", unit = "tok", calc = "20 * skill_meta", wrong = ["20 * 4000", "skill_meta", "20 * (skill_meta + 4000)"] }]
+
+[swaps]
+every = { fits = false }

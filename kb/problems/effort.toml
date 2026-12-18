@@ -1,0 +1,12 @@
+level = "easy"
+main = "effort"
+details = ["output-effort", "model", "usage"]
+terms = ["input-output", "cost-per-task"]
+estimates = [{ id = "thinking", answer = 60000000, unit = "tok" }]
+where = { right = "api-request", options = ["api-request", "api-system", "api-messages", "your-code"] }
+cond = { right = "quality-holds", options = ["quality-holds", "cheapest-first", "always-max", "longest"] }
+code = { file = "request.json", lang = "json", gap = "  \"output_config\": {\"effort\": \"low\"},", wrong = ["  \"effort\": \"low\",", "  \"thinking\": {\"type\": \"disabled\"},", "  \"temperature\": 0,"] }
+cost = [{ id = "saved", unit = "usd", calc = "50000 * (1200 - 150) * opus_out / 1e6", wrong = ["50000 * (1200 - 150) * opus_in / 1e6", "(1200 - 150) * opus_out / 1e6", "50000 * 1200 * opus_out / 1e6"] }]
+
+[swaps]
+hard = { fits = false }

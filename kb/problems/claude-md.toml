@@ -1,0 +1,12 @@
+level = "easy"
+main = "claude-md"
+details = ["claude-md-file"]
+terms = ["memory-file", "context-window"]
+estimates = [{ id = "file", answer = 600, unit = "tok" }]
+where = { right = "claude-md", options = ["app-project", "claude-md", "settings-json", "skill-folder"] }
+cond = { right = "session-start", options = ["session-start", "when-asked", "every-file", "once-ever"] }
+code = { file = "CLAUDE.md", lang = "markdown", gap = "- Tests: `pnpm test -- --run` (Vitest; without --run it watches for changes and never ends)", wrong = ["- Tests: `pnpm test`", "- Tests: ask me how to run them.", "- Tests: run them in watch mode so they stay green."] }
+cost = [{ id = "week", unit = "min", calc = "5 * 8 * 2", wrong = ["8 * 2", "5 * 8 * 2 / 60", "5 * 8 * 2 * 60"] }]
+
+[swaps]
+mine = { fits = false }

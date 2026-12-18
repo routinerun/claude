@@ -1,0 +1,48 @@
+title = "The cache is on, but cache_read_input_tokens is always 0"
+text = "Our HR bot caches the system prompt with the handbook, {b:12,000 tokens}. {t:The first line of the system prompt says the date and time}, and {t:the name of the user}, so Claude can greet them. We get {b:5,000 questions a day}. usage shows cache_creation_input_tokens on every request and never a read. The tool definitions {s-tools:never change}."
+
+[budget]
+written = "5,000 requests a day, each writing 12,000 tokens to the cache instead of reading them. How many tokens a day are written?"
+why = "60 million tokens written a day, each at 1.25× the input price. The cache is on and makes it worse."
+
+[feature]
+why = "Still prompt caching: it matches the prefix exactly. Anything that changes must come after the breakpoint."
+
+[where]
+why = "The time and the name go in the messages, after the cached system prompt. Then the prefix is the same for everybody."
+
+[loop]
+steps = ["Request 1 writes tools + system to the cache.", "Request 2 begins with another time and name.", "The prefix differs in the first line: no match.", "Request 2 writes its own prefix, paying the write price again."]
+why = "The cache compares from the start: one changed byte at the top and nothing after it can match."
+
+[cond]
+byte-change = "Any byte of the prefix differs from the stored one."
+new-user = "A new user asks."
+long-question = "The question is longer than the system prompt."
+ttl = "The question comes within 5 minutes."
+why = "The cache is per prefix, not per user. {fact:cache-breaks}."
+
+[code]
+why = "What changes goes in the user message, after the breakpoint. There is no system_suffix, metadata or cache_key field that keeps it out of the prefix."
+
+[cost]
+day = "5,000 requests a day, 12,000 tokens each, at {fact:opus-in}. Writing every time ({fact:cache-write-5m}) instead of reading ({fact:cache-read-new}): how much more a day?"
+why = "Writing: 5,000 × 12,000 × $5 / 1M = $300. Reading: 5,000 × 12,000 × $0.20 / 1M = $12. The date in the first line costs $288 a day."
+
+[talk.why]
+q = "Why not drop the date and the name altogether?"
+a = "They help the answer. Keep them, after the breakpoint: the question part is small and changes anyway."
+[talk.trade-off]
+q = "Why not cache per user, with the name in the prefix?"
+a = "Each user would write their own 12,000 tokens and rarely read them again within 5 minutes. One shared prefix is read by everyone."
+[talk.failure]
+q = "After the fix, hits drop on Mondays. Why?"
+a = "Something else in the prefix changed: a new tool, the order of tools, the handbook itself. Log a hash of the prefix with every request."
+[talk.measure]
+q = "How do you catch this next time before the bill does?"
+a = "Alert when cache_read_input_tokens is 0 on more than a few requests in a row, or when the read share of input drops."
+
+[swap.tools]
+from = "never change"
+to = "are built from a dictionary, in a different order each time"
+why = "Then the prefix breaks at the very start, before the system prompt, and moving the date does not help: sort the tools so they are the same every time."

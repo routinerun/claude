@@ -1,0 +1,48 @@
+title = "Sorting tickets costs too much: model or effort?"
+text = "We sort {b:50,000 support tickets a day} into four labels with Claude Opus 5.5. The answer is {t:one word}, but each ticket uses about {b:1,200 output tokens}: the model {t:thinks a lot about an easy task}. The labels are right 98% of the time and we want to keep that. The tickets are {s-hard:short and plain}."
+
+[budget]
+thinking = "50,000 tickets a day, 1,200 output tokens each. How many output tokens a day?"
+why = "60 million output tokens a day, to write 50,000 words. Almost all of it is thinking the task does not need."
+
+[feature]
+why = "The answer is one word, but the model works hard on it: lower the effort first. Same model, same quality bar, fewer tokens. A cheaper model is the next step, after you measure."
+
+[where]
+why = "Effort is a field of the request: output_config.effort. It is not an instruction in the system prompt, and the code around the call does not change."
+
+[loop]
+steps = ["Take a sample of real tickets with known labels.", "Run them at a lower effort on the same model.", "Compare the share of right labels and the tokens.", "Keep the lowest effort that holds the quality; only then try a cheaper model."]
+why = "Lower the effort first, then the model: one model also keeps one cache and one behaviour to test."
+
+[cond]
+quality-holds = "Go lower while the labels on the sample stay right as often as before."
+cheapest-first = "Switch to the cheapest model first, then tune."
+always-max = "Use max effort for anything a customer sees."
+longest = "Choose by the longest ticket of the day."
+why = "Judge by the result on real tickets, not by the price of one request. {fact:effort-levels}."
+
+[code]
+why = "effort lives inside output_config. On Opus 5.5 thinking cannot be switched off ({fact:thinking-on}), and temperature is refused too ({fact:no-sampling})."
+
+[cost]
+saved = "Low effort brings the output from 1,200 to 150 tokens a ticket. At {fact:opus-out}, how much a day does that save on 50,000 tickets?"
+why = "50,000 × 1,050 × $20 / 1M = $1,050 a day. Output tokens are the expensive ones, and thinking is output."
+
+[talk.why]
+q = "Why not switch straight to Haiku?"
+a = "It might work, but you change two things at once if quality drops. Lower effort on the same model is one change, and on the newest models it often matches an older model at high effort."
+[talk.trade-off]
+q = "What do you lose at low effort?"
+a = "Depth on hard cases. For one word out of a short ticket there is little to lose; for a long complaint with two problems, maybe more. The sample tells you."
+[talk.failure]
+q = "After the change, the label other doubles. What happened?"
+a = "Low effort gave up on unclear tickets. Look at those tickets: add an example to the prompt, or send tickets that come back as other again at medium."
+[talk.measure]
+q = "How do you prove the saving was free?"
+a = "Same sample, before and after: share of right labels, output tokens per ticket, cost per right label. Keep the sample to test the next change."
+
+[swap.hard]
+from = "short and plain"
+to = "long threads where the customer mixes a bug and a refund"
+why = "Then low effort may lose the second problem. Measure at medium or high, and judge by cost per right answer, not per request."

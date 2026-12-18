@@ -1,0 +1,158 @@
+# The words of the page. The words of the shared engine (check, copy, sync) are in core/lang; any of them can be said here differently.
+
+[page]
+title = "Claude in practice, an independent course | Routine Run"
+description = "Real situations with the Claude apps, the Claude API and Claude Code: a call, JSON by a schema, tools, caching, skills, CLAUDE.md, permissions, hooks. Ten steps each, from the words of the problem to the fix and its price. What you know comes back as a question."
+
+[nav]
+label = "Sections"
+home = "Claude in practice"
+learn = "Learn"
+check = "Check"
+features = "Features"
+terms = "Terms"
+facts = "Facts"
+
+[foot]
+up = "All sections"
+lang = "Language"
+theme = "Light or dark"
+code = "The code is open on GitHub"
+method = "Built on the Routine Run method: one step at a time, what you know folds away, your head is for decisions."
+own = "An independent course. Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic. Every problem and explanation here is our own; facts that change, like prices and limits, show the day we checked them and link to the official docs."
+docs = "Official docs: platform.claude.com/docs and code.claude.com/docs"
+
+[learn]
+intro = "Real situations with Claude, one at a time: the apps, the API, Claude Code. Every problem goes through the same ten steps, from the words that point to a feature to the fix and what it costs. Mark what you know: it folds away here and in the next problems, and comes back as a question in 1, 3, 7, 16, 35 and 90 days."
+independent = "An independent course, not made or endorsed by Anthropic."
+path = "The path"
+pathnote = "The first twelve problems. The plan has 28: Batch, streaming, web search, MCP, subagents and more come next."
+go = "Go on learning"
+start = "Start learning"
+passed = "passed"
+steps = "{n} of {all} steps"
+met = "Passed {n} of {all}"
+next = "Next step"
+nextproblem = "Next problem"
+done = "Every step of this problem is marked. It comes back in the check."
+
+[level]
+easy = "easy"
+medium = "medium"
+hard = "hard"
+
+[surface]
+app = "Claude app"
+api = "Claude API"
+code = "Claude Code"
+
+[problem]
+steps = "Steps"
+statement = "The problem"
+marked = "The marked words answer this step."
+nomarks = "No words of the problem answer this step directly."
+
+[step.details]
+name = "Details"
+ask = "Which fields, files and commands?"
+[step.terms]
+name = "Terms"
+ask = "Which words will you hear?"
+[step.budget]
+name = "Budget"
+ask = "How much is at stake?"
+how = "Count before you choose: tokens a request times requests a day, or prompts and minutes. The number tells you whether the fix is worth it and which one."
+[step.feature]
+name = "Feature"
+ask = "Which feature solves it?"
+how = "Read the words of the problem, not the guess of whoever wrote it. \"The same long prompt\", \"strictly JSON\", \"never push\": such words pick the feature. Words that point elsewhere, like \"by morning\" or \"the user waits\", rule others out."
+[step.where]
+name = "Where"
+ask = "Where does it go?"
+how = "Name the surface first: the Claude app, the API, Claude Code. Then the place in it: a field of the request, the system prompt, your code, a file in the repository. A prompt asks; a field, a setting or your code makes sure."
+[step.loop]
+name = "Round trip"
+ask = "What goes back and forth?"
+how = "Walk one request from start to end: what you send, what comes back, what your code or Claude Code does with it, and when it goes round again."
+[step.cond]
+name = "Conditions"
+ask = "When does it change course?"
+[step.code]
+name = "Code"
+ask = "What does the fix look like?"
+[step.cost]
+name = "Price"
+ask = "What does it cost?"
+how = "Use the numbers of the problem and the prices of the day: tokens in and out times their price, the cache write and read, minutes of people. The prices are facts with a date."
+[step.talk]
+name = "Review"
+ask = "What will a reviewer ask?"
+
+[how]
+title = "How to do this step in any problem"
+
+[features]
+title = "Features"
+lead = "The features of Claude the problems come down to. Each says what it does, which words of a problem point to it, and why it works."
+idea = "What it does:"
+signs = "The words that point to it:"
+why = "Why it works:"
+in = "In the problems:"
+none = "Not in the first twelve problems yet."
+
+[terms]
+title = "Terms"
+lead = "The words you will hear, with a small example, grouped by the step where you need them first. Then the fields, files and commands, and the places a fix can go."
+details = "Fields, files and commands"
+places = "Where a fix goes"
+
+[facts]
+title = "Facts that change"
+lead = "Prices, limits, names and rules of Claude's products, each with its source in the official docs and the day we checked it. A fact older than 60 days is flagged here and is not asked in the check until we check it again."
+checked = "checked"
+stale = "older than 60 days, being checked again"
+source = "source"
+stable = "a concept, safe to learn"
+volatile = "changes, shown with its date"
+
+[units]
+tok = "tokens"
+usd = "$"
+n = ""
+min = "min"
+
+[own]
+estimates = "On a napkin"
+run = "Run the tests"
+tests = "Tests"
+reset = "Back to the code as it was"
+showfix = "Show the fix"
+loading = "Loading Python, about 6 MB the first time…"
+running = "Running…"
+slow = "Stopped after {n} seconds: the code may loop forever."
+failed = "Python did not load. Check the connection."
+error = "The code does not load:"
+passed = "{n} of {all} tests pass"
+edit = "Change the code and run the tests. It runs in your browser against a stand-in for the API that answers with recorded replies: no key, no network, no cost."
+file = "The file"
+fits = "Our fix still fits"
+nofit = "Another fix is needed"
+swaps = "What if a word changes?"
+sums = "The sums"
+noask = "Leans on a fact older than 60 days: not asked until it is checked again."
+
+[ask]
+detail = "What is it?"
+term = "What does it mean?"
+place = "What goes there?"
+how = "How do you do this step in any problem?"
+feature = "What does this feature do?"
+signs = "Which words of a problem point to it?"
+pick = "Which feature solves it?"
+where = "Where does it go?"
+loop = "Put the round trip in order."
+cond = "When does it change course?"
+gap = "Which line goes in the gap?"
+cost = "Which sum is right?"
+talk = "Which answer is about this problem?"
+swap = "Does our fix still fit?"

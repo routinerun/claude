@@ -1,0 +1,12 @@
+# Where a fix goes: the surface and the place in it. Words: lang/*/places.toml.
+[app-chat]
+[app-project]
+[api-request]
+[api-system]
+[api-messages]
+[your-code]
+[tool-definition]
+[claude-md]
+[settings-json]
+[skill-folder]
+[hook-script]

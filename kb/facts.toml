@@ -1,0 +1,192 @@
+# Facts about Claude and its products, each with its source and the day it was checked.
+# kind = stable (a concept, safe to learn by heart) or volatile (a price, a name, a limit that changes).
+# num = the number a sum of the cost step uses, by the id with _ for -: opus_in, cache_write_5m.
+# Texts refer to a fact as {fact:<id>}. A volatile fact shows its date; one older than 60 days is flagged by the check,
+# and a question that leans on it is not asked. Same format as the AI agents section.
+
+# ---------- prices, $ per million tokens ----------
+[opus-in]
+value = { en = "$4 per million input tokens on Claude Opus 5.5", ru = "$4 за миллион входных токенов у Claude Opus 5.5" }
+num = 4
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+checked = 2026-12-18
+
+[opus-out]
+value = { en = "$20 per million output tokens on Claude Opus 5.5", ru = "$20 за миллион выходных токенов у Claude Opus 5.5" }
+num = 20
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+checked = 2026-12-18
+
+[sonnet-in]
+value = { en = "$2 per million input tokens on Claude Sonnet 5.5", ru = "$2 за миллион входных токенов у Claude Sonnet 5.5" }
+num = 2
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+checked = 2026-12-18
+
+[haiku-in]
+value = { en = "$0.10 per million input tokens on Claude Haiku 5.5, for prompts up to 100,000 tokens", ru = "$0.10 за миллион входных токенов у Claude Haiku 5.5, для промптов до 100 000 токенов" }
+num = 0.1
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+checked = 2026-12-18
+
+[batch-off]
+value = { en = "the Batch API costs half: 50% off input and output", ru = "Batch API стоит вдвое дешевле: −50% на вход и выход" }
+num = 0.5
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/pricing"
+checked = 2026-12-18
+
+# ---------- prompt caching ----------
+[cache-write-5m]
+value = { en = "a cache write with a 5-minute life costs 1.25× the input price", ru = "запись в кэш на 5 минут стоит 1.25× цены входа" }
+num = 1.25
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-write-1h]
+value = { en = "a cache write with a 1-hour life costs 2× the input price", ru = "запись в кэш на 1 час стоит 2× цены входа" }
+num = 2
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-read-new]
+value = { en = "a cache read costs 0.05× the input price on Claude Opus 5.5 and Sonnet 5.5 (0.1× on most models)", ru = "чтение из кэша стоит 0.05× цены входа у Claude Opus 5.5 и Sonnet 5.5 (0.1× у большинства моделей)" }
+num = 0.05
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-min]
+value = { en = "512 tokens is the shortest prefix the cache takes on the newest models (Fable 5.x, Opus 5.5, Sonnet 5.5, Haiku 5.5); older ones need 1,024 to 4,096", ru = "512 токенов: самый короткий префикс, который берёт кэш у новых моделей (Fable 5.x, Opus 5.5, Sonnet 5.5, Haiku 5.5); старым нужно от 1 024 до 4 096" }
+num = 512
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-points]
+value = { en = "up to 4 cache breakpoints in one request", ru = "до 4 точек кэша в одном запросе" }
+num = 4
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-order]
+value = { en = "the prefix is read in the order tools, then system, then messages", ru = "префикс читается в порядке: инструменты, потом system, потом сообщения" }
+kind = "stable"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+[cache-breaks]
+value = { en = "changing the tool definitions breaks the whole cache; changing tool_choice or adding images breaks the cache of system and messages", ru = "смена определений инструментов сбрасывает весь кэш; смена tool_choice или картинки сбрасывают кэш system и сообщений" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+checked = 2026-12-18
+
+# ---------- the Messages API ----------
+[tool-loop]
+value = { en = "keep calling the API while stop_reason is tool_use", ru = "звать API снова, пока stop_reason равен tool_use" }
+kind = "stable"
+source = "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+checked = 2026-12-18
+
+[stop-reasons]
+value = "end_turn, tool_use, max_tokens, stop_sequence, pause_turn, refusal"
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works"
+checked = 2026-12-18
+
+[json-output]
+value = { en = "output_config.format with type json_schema; the old output_format is deprecated and returns 400 without its beta header", ru = "output_config.format с type json_schema; старый output_format устарел и без своего бета-заголовка даёт 400" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/structured-outputs"
+checked = 2026-12-18
+
+[forced-tool-400]
+value = { en = "tool_choice any or tool returns 400 on Claude Opus 5.5, Sonnet 5.5 and Fable 5.2", ru = "tool_choice any или tool даёт 400 у Claude Opus 5.5, Sonnet 5.5 и Fable 5.2" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide"
+checked = 2026-12-18
+
+[effort-levels]
+value = { en = "effort is low, medium, high, xhigh or max, in output_config; the default is medium on Opus 5.5 and Haiku 5.5, high on the others", ru = "effort бывает low, medium, high, xhigh или max, в output_config; по умолчанию medium у Opus 5.5 и Haiku 5.5, high у остальных" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/build-with-claude/effort"
+checked = 2026-12-18
+
+[thinking-on]
+value = { en = "on Claude Opus 5.5 thinking cannot be turned off: thinking disabled returns 400; lower the effort instead", ru = "у Claude Opus 5.5 рассуждение не выключается: thinking disabled даёт 400; вместо этого снижают effort" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/models/opus-5-5/migration-guide"
+checked = 2026-12-18
+
+[no-sampling]
+value = { en = "from API version 2026-10-21, temperature, top_p and top_k return 400 on every model", ru = "с версии API 2026-10-21 temperature, top_p и top_k дают 400 на любой модели" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/api/migration-2026-10-21"
+checked = 2026-12-18
+
+[models]
+value = "claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5"
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/about-claude/models/overview"
+checked = 2026-12-18
+
+# ---------- skills ----------
+[skill-name]
+value = { en = "a skill name has up to 64 characters: lowercase letters, digits and hyphens, without the words claude and anthropic", ru = "имя skill до 64 символов: строчные буквы, цифры и дефис, без слов claude и anthropic" }
+num = 64
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+checked = 2026-12-18
+
+[skill-meta]
+value = { en = "about 100 tokens per skill sit in the context until the skill is used; the body loads only then", ru = "около 100 токенов на skill лежат в контексте, пока он не нужен; тело грузится только тогда" }
+num = 100
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+checked = 2026-12-18
+
+[skill-surfaces]
+value = { en = "skills do not sync between the Claude apps, the API and Claude Code: each has its own", ru = "skills не синхронизируются между приложениями Claude, API и Claude Code: у каждого свои" }
+kind = "volatile"
+source = "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview"
+checked = 2026-12-18
+
+# ---------- Claude Code ----------
+[claude-md]
+value = { en = "/init writes a first CLAUDE.md; @path imports another file; CLAUDE.local.md holds your own notes", ru = "/init пишет первый CLAUDE.md; @путь подключает другой файл; CLAUDE.local.md для личных заметок" }
+kind = "volatile"
+source = "https://code.claude.com/docs/en/memory"
+checked = 2026-12-18
+
+[deny-wins]
+value = { en = "a deny rule blocks in every permission mode, bypassPermissions too", ru = "правило deny блокирует в любом режиме прав, в bypassPermissions тоже" }
+kind = "volatile"
+source = "https://code.claude.com/docs/en/permission-modes"
+checked = 2026-12-18
+
+[modes]
+value = "default, acceptEdits, plan, auto, dontAsk, bypassPermissions"
+kind = "volatile"
+source = "https://code.claude.com/docs/en/permission-modes"
+checked = 2026-12-18
+
+[hook-exit]
+value = { en = "a PreToolUse hook that exits with code 2 blocks the call, and what it wrote to stderr goes to Claude; another non-zero code is an error that does not block", ru = "hook PreToolUse с кодом выхода 2 блокирует вызов, и то, что он написал в stderr, уходит Claude; другой ненулевой код это ошибка, которая не блокирует" }
+kind = "volatile"
+source = "https://code.claude.com/docs/en/hooks"
+checked = 2026-12-18
+
+# ---------- the Claude apps ----------
+[projects-free]
+value = { en = "every plan has Projects; the free plan has up to 5", ru = "Projects есть на любом плане; на бесплатном до 5" }
+num = 5
+kind = "volatile"
+source = "https://support.claude.com/en/articles/9517075"
+checked = 2026-12-18

@@ -1,0 +1,13 @@
+level = "medium"
+main = "client-tools"
+details = ["tools", "tool-use-block", "tool-result-block", "stop-reason"]
+terms = ["agent-loop", "tool-call", "client-tool"]
+estimates = [{ id = "requests", answer = 3, unit = "n" }]
+where = { right = "your-code", options = ["api-system", "tool-definition", "your-code", "api-request"] }
+cond = { right = "tool-use", options = ["tool-use", "end-turn", "has-text", "first-block"] }
+# this problem runs: code/weather/start.py fails a test, fix.py passes them all
+code = { file = "fix.py", lang = "python", run = true, gap = "    while response.stop_reason == \"tool_use\":", wrong = ["    if response.stop_reason == \"tool_use\":", "    while response.content[0].type == \"tool_use\":", "    while response.stop_reason != \"end_turn\":"] }
+cost = [{ id = "question", unit = "usd", calc = "3 * (900 * opus_in + 60 * opus_out) / 1e6", wrong = ["(900 * opus_in + 60 * opus_out) / 1e6", "3 * 960 * opus_in / 1e6", "3 * (900 * opus_out + 60 * opus_in) / 1e6"] }]
+
+[swaps]
+search = { fits = false }

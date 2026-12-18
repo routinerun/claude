@@ -1,0 +1,3 @@
+# The order of learning: the twelve problems of the launch (the plan has 28). A feature comes back no sooner than
+# three problems later, so caching (caching, cache-miss) and tools (weather, tool-error) are apart.
+order = ["project", "first-call", "json", "weather", "effort", "caching", "claude-md", "tool-error", "skill", "permissions", "cache-miss", "hooks"]

@@ -1,0 +1,49 @@
+title = "The same long system prompt, a big bill"
+text = "Our HR bot answers from the company handbook. {t:Every request starts with the same system prompt}: instructions and {b:the whole handbook, 10,000 tokens}. At 9 in the morning {t:100 questions come in five minutes}. The bill is {b:almost all input}. The handbook {s-rare:is the same for everyone and changes once a month}."
+
+[budget]
+prefix = "100 requests, each sending the same 10,000-token prefix. How many input tokens is that?"
+why = "100 × 10,000 = 1,000,000 tokens to process the same text a hundred times. That repetition is what the cache is for."
+
+[feature]
+why = "The same long beginning in many requests close together: prompt caching. The first request stores the prefix, the next ones read it for a fraction of the price."
+
+[where]
+why = "The breakpoint goes on the last block that is the same every time: the system prompt with the handbook. The question that changes stays after it, in the messages."
+
+[loop]
+steps = ["The first request writes tools and system to the cache, at a little more than the input price.", "The next request finds the same prefix: a cache read.", "Each read starts the 5 minutes again.", "Five minutes without a request, and the cache is gone."]
+why = "The cache lives as long as it is used. A busy morning reads it a hundred times; one request an hour writes it every time."
+
+[cond]
+same-prefix = "When the request begins with exactly the same tools and system as a recent one."
+same-question = "When the same question was asked before."
+any-request = "On any request once caching is turned on."
+same-user = "When the same user asks again."
+why = "The cache matches the prefix byte for byte, read in the order {fact:cache-order}. The question does not matter, it comes after."
+
+[code]
+why = "cache_control: {\"type\": \"ephemeral\"} on the block marks the end of the prefix. Five minutes by default; a ttl of 1h costs more to write. Up to {fact:cache-points}."
+
+[cost]
+plain = "100 requests with the same 10,000-token prefix, at {fact:opus-in}, without the cache. What does the prefix cost?"
+cached = "The same with the cache: one write ({fact:cache-write-5m}) and 99 reads ({fact:cache-read-new}). What does the prefix cost now?"
+why = "Without: 100 × 10,000 × $4 / 1M = $4.00. With: one write 10,000 × $5 / 1M = $0.05, plus 99 reads × 10,000 × $0.20 / 1M = $0.198, about $0.25. Sixteen times less, and the answers come faster."
+
+[talk.why]
+q = "Why not shorten the handbook instead?"
+a = "Do that too if parts are never used. But the answers need the text, and the cache makes the full text cheap to repeat."
+[talk.trade-off]
+q = "5 minutes or 1 hour?"
+a = "If requests come at least every few minutes, 5 minutes is cheaper. If they come every 20 minutes, the 1-hour cache costs more to write and saves every read."
+[talk.failure]
+q = "cache_read_input_tokens stays 0. What do you look at?"
+a = "Something in the prefix changes between requests: a date, a user name, the order of tools. Compare two requests byte by byte. Also check the prefix is longer than {fact:cache-min}."
+[talk.measure]
+q = "How do you see the cache work?"
+a = "usage per request: cache_creation_input_tokens on the first, cache_read_input_tokens on the next. The share of read tokens in all input tokens is your hit rate."
+
+[swap.rare]
+from = "is the same for everyone and changes once a month"
+to = "is asked about once an hour"
+why = "Then a 5-minute cache is gone before the next request, and every write costs extra. Use the 1-hour cache, or no cache."

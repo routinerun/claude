@@ -1,0 +1,12 @@
+level = "easy"
+main = "structured-outputs"
+details = ["output-format", "messages", "stop-reason"]
+terms = ["json-schema", "input-output"]
+estimates = [{ id = "broken", answer = 60, unit = "n" }]
+where = { right = "api-request", options = ["api-system", "api-request", "tool-definition", "your-code"] }
+cond = { right = "refusal-or-cut", options = ["refusal-or-cut", "never", "long-email", "new-schema"] }
+code = { file = "request.json", lang = "json", gap = "  \"output_config\": {", wrong = ["  \"output_format\": {", "  \"response_format\": {", "  \"tool_choice\": {"] }
+cost = [{ id = "day", unit = "usd", calc = "2000 * (1500 * opus_in + 150 * opus_out) / 1e6", wrong = ["2000 * 1650 * opus_in / 1e6", "(1500 * opus_in + 150 * opus_out) / 1e6", "2000 * (1500 * opus_out + 150 * opus_in) / 1e6"] }]
+
+[swaps]
+act = { fits = false }

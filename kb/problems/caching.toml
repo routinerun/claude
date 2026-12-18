@@ -1,0 +1,15 @@
+level = "medium"
+main = "prompt-caching"
+details = ["cache-control", "system", "usage"]
+terms = ["prompt-prefix", "cache-ttl", "cache-hit"]
+estimates = [{ id = "prefix", answer = 1000000, unit = "tok" }]
+where = { right = "api-system", options = ["api-system", "api-messages", "your-code", "tool-definition"] }
+cond = { right = "same-prefix", options = ["same-prefix", "same-question", "any-request", "same-user"] }
+code = { file = "request.json", lang = "json", gap = "      \"cache_control\": {\"type\": \"ephemeral\"}", wrong = ["      \"cache\": true", "      \"cache_control\": {\"type\": \"persistent\"}", "      \"cache_control\": {\"ttl\": \"forever\"}"] }
+cost = [
+  { id = "plain", unit = "usd", calc = "100 * 10000 * opus_in / 1e6", wrong = ["10000 * opus_in / 1e6", "100 * 10000 * opus_out / 1e6", "100 * 10000 * opus_in / 1e3"] },
+  { id = "cached", unit = "usd", calc = "10000 * opus_in * cache_write_5m / 1e6 + 99 * 10000 * opus_in * cache_read_new / 1e6", wrong = ["100 * 10000 * opus_in * cache_read_new / 1e6", "100 * 10000 * opus_in * cache_write_5m / 1e6", "10000 * opus_in / 1e6 + 99 * 10000 * opus_in * cache_read_new / 1e6"] },
+]
+
+[swaps]
+rare = { fits = false }
