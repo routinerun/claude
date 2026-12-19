@@ -233,10 +233,12 @@ const PAGES = { detail: "terms", term: "terms", place: "terms", f: "features" };
 let shown = "";
 function route() {
   const id = decodeURIComponent(location.hash.slice(1)) || "learn", s = spot(id);
+  // A step of a problem, any of the ten: details and terms have no question of their own, so spot() does not know them.
+  const at = id.match(new RegExp(`^(.+)-(${STEPS.join("|")})$`)), stepAt = at && PROB[at[1]] ? { pid: at[1], step: at[2] } : null;
   let view = VIEWS[id] ? id : "learn", focus = "";
   if (id.startsWith("sync-")) { offerCode(readCode(id.slice(5))); view = "learn"; }
   else if (PROB[id]) { Object.assign(O, { pid: id, step: openStep(id) ?? STEPS[0] }); view = "one"; }
-  else if (s?.kind === "own") { Object.assign(O, { pid: s.pid, step: s.step }); view = "one"; }
+  else if (stepAt) { Object.assign(O, stepAt); view = "one"; }
   else if (s && PAGES[s.kind]) { view = PAGES[s.kind]; focus = "b-" + id; }
   else if (s) { location.replace("#" + home(id)); return; }
   if (view === "check" && shown !== "check" && (!Q.q || Q.over)) startCheck();
