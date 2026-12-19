@@ -2,52 +2,52 @@ title = "A tool failed, and there were three calls at once"
 text = "Our travel chat asks for the weather in Paris, Atlantis and Oslo. Claude sends {t:three tool_use blocks in one response}. Our get_weather {t:raises an error on Atlantis}, the code crashes, and the user sees {b:an error page instead of two good answers}. When nothing fails, the code sends {s-order:each result in its own message}."
 
 [budget]
-blocks = "Claude asked for three cities in one response. How many tool_result blocks must the next message carry?"
-why = "3, one for each tool_use id, failed ones included. A missing one and the API refuses the request with 400."
+blocks = "Claude asked for **three cities** in one response. How many tool_result blocks must the *next message* carry?"
+why = "3, one for each tool_use id, **failed ones included**. A missing one and the API *refuses the request* with 400."
 
 [feature]
-why = "Still client tools, now with the two rules of results: every tool_use gets a tool_result, all of them in one user message, and a failure is a result marked is_error."
+why = "Still client tools, now with the two rules of results: **every tool_use** gets a tool_result, all of them in one user message, and a failure is a result *marked is_error*."
 
 [where]
-why = "Your code runs the tools and builds the next message, so the fix is there. The tool definition does not decide how a failure is reported."
+why = "Your code runs the tools and builds the next message, so **the fix is there**. The tool definition *does not decide* how a failure is reported."
 
 [loop]
 steps = ["The response has three tool_use blocks.", "Run each function; catch what it raises.", "Make one tool_result per id, with is_error true for the failed one.", "Send all three in one user message.", "Claude answers with what it has and says what failed."]
-why = "Claude decides what to do with a failure, as a person would: answer the rest and say what is missing."
+why = "Claude decides what to do with a failure, as a person would: *answer the rest* and **say what is missing**."
 
 [cond]
 raised = "The function raised an error or timed out."
 empty = "The function returned an empty list."
 slow = "The function took more than a second."
 unknown-tool = "Claude asked for a tool you did not define."
-why = "is_error is for a tool that failed. An empty list is an honest answer, a slow one is still an answer."
+why = "is_error is for **a tool that failed**. An empty list is *an honest answer*, a slow one is still an answer."
 
 [code]
-why = "The error becomes a result: same tool_use_id, the message of the error, is_error true. Skipping it breaks the API rule, raising crashes the chat, no is_error lets Claude take the error for data."
+why = "The error **becomes a result**: same tool_use_id, the message of the error, is_error true. Skipping it breaks the API rule, raising crashes the chat, no is_error lets Claude take the *error for data*."
 
 [tests]
-test_one_fails = "Atlantis fails: the answer still comes, and its result goes back with is_error and the error."
-test_one_message = "Three calls at once: their three results go back in one message, in order."
-test_all_fine = "Nothing fails: no result is marked as an error."
+test_one_fails = "Atlantis fails: **the answer still comes**, and its result goes back with is_error and the error."
+test_one_message = "Three calls at once: their three results go back **in one message**, in order."
+test_all_fine = "Nothing fails: **no result** is marked as an error."
 
 [cost]
-day = "1,000 questions a day, 1 in 10 hits a failing tool. A crash makes the user ask again: 2 more requests of 1,000 input tokens at {fact:opus-in}. What do crashes cost a day?"
-why = "100 × 2 × 1,000 × $4 / 1M = $0.80 a day in tokens. The real cost is the 100 people a day who saw an error page."
+day = "1,000 questions a day, **1 in 10** hits a failing tool. A crash makes the user ask again: *2 more requests* of 1,000 input tokens at {fact:opus-in}. What do crashes cost a day?"
+why = "100 × 2 × 1,000 × $4 / 1M = *$0.80 a day* in tokens. The real cost is the **100 people a day** who saw an error page."
 
 [talk.why]
 q = "Why not drop the failed call and send the two good results?"
-a = "The API requires a tool_result for every tool_use, and refuses the request without it. And Claude should know Atlantis failed, so it can say so."
+a = "The API requires a tool_result for every tool_use, and **refuses the request** without it. And Claude should know Atlantis failed, so it can *say so*."
 [talk.trade-off]
 q = "Retry the failed tool yourself, or let Claude decide?"
-a = "Retry in code what is surely transient, like a timeout, once. Otherwise report it with is_error and let Claude choose: try another spelling, or answer without it."
+a = "Retry in code what is *surely transient*, like a timeout, once. Otherwise report it with is_error and **let Claude choose**: try another spelling, or answer without it."
 [talk.failure]
 q = "The error text has a stack trace with a password in it. What now?"
-a = "Send a short, safe message, not the raw exception. Claude needs to know what failed, not the internals."
+a = "Send a **short, safe message**, not the raw exception. Claude needs to know what failed, *not the internals*."
 [talk.measure]
 q = "How do you watch tool failures?"
-a = "Count tool_results with is_error per tool and per day. A tool that fails often needs fixing, not a better prompt."
+a = "Count tool_results with is_error *per tool* and per day. A tool that fails often **needs fixing**, not a better prompt."
 
 [swap.order]
 from = "each result in its own message"
 to = "the results in the order the functions finish"
-why = "Our fix still fits: results are matched by tool_use_id, not by position. Keeping the order of the calls is only tidier."
+why = "Our fix still fits: results are matched by tool_use_id, **not by position**. Keeping the order of the calls is *only tidier*."

@@ -2,47 +2,47 @@ title = "Block the commands that wipe data, every time"
 text = "Claude Code works in our backend repository with acceptEdits. Twice a month it ran {t:rm -rf or db:reset} on a dev database someone needed. We want {t:a check that runs before every Bash command}, whatever the model thinks, and that {t:stops the command}. It runs on {b:about 300 commands a day}. The goal is {s-format:to stop the command}, not to fix it after."
 
 [budget]
-runs = "The check runs before every Bash command, about 300 a day. How many times a day does the hook run?"
-why = "300 times: a hook runs on every matching event, so it must be fast and must not depend on the network."
+runs = "The check runs before *every Bash command*, about **300 a day**. How many times a day does the hook run?"
+why = "300 times: a hook runs on *every matching event*, so it **must be fast** and must not depend on the network."
 
 [feature]
-why = "A check that runs every time, before a tool, and can stop it: a PreToolUse hook. The model does not have to agree."
+why = "A check that runs every time, before a tool, and can stop it: **a PreToolUse hook**. The model does not *have to agree*."
 
 [where]
-why = "The logic is a hook script, wired in .claude/settings.json under PreToolUse with the matcher Bash. CLAUDE.md only asks; a deny rule matches patterns but does not read the command like a script can."
+why = "The logic is a **hook script**, wired in .claude/settings.json under PreToolUse with the matcher Bash. *CLAUDE.md only asks*; a deny rule matches patterns but does not read the command like a script can."
 
 [loop]
 steps = ["Claude wants to run a Bash command.", "Claude Code runs the PreToolUse hook with the call as JSON on stdin.", "The script exits with 2 and writes the reason to stderr.", "The command does not run; Claude reads the reason and goes another way."]
-why = "The hook sits between the decision and the action."
+why = "The hook sits **between the decision** and the action."
 
 [cond]
 exit-2 = "The script exits with code 2."
 exit-1 = "The script exits with code 1."
 stdout = "The script prints \"deny\" to stdout."
 exit-0 = "The script exits with code 0."
-why = "{fact:hook-exit}. Exit 1 looks like a failure but does not block."
+why = "{fact:hook-exit}. Exit 1 looks like a failure but **does not block**."
 
 [code]
-why = "exit 2 blocks and sends the stderr text to Claude, so it knows why. exit 1 is shown as an error and the command still runs."
+why = "**exit 2 blocks** and sends the stderr text to Claude, so it knows why. exit 1 is shown as an error and the command *still runs*."
 
 [cost]
-day = "The hook takes 1.2 seconds, 300 commands a day. How many minutes a day does it add?"
-why = "300 × 1.2 / 60 = 6 minutes a day of waiting. Keep hooks fast: jq and grep, not a network call."
+day = "The hook takes **1.2 seconds**, *300 commands a day*. How many minutes a day does it add?"
+why = "300 × 1.2 / 60 = **6 minutes a day** of waiting. *Keep hooks fast*: jq and grep, not a network call."
 
 [talk.why]
 q = "Why not a deny rule for rm -rf?"
-a = "Use it too. A hook can read the whole command and its context, such as which database it points at, which a pattern cannot."
+a = "Use it too. A hook can **read the whole command** and its context, such as which database it points at, *which a pattern cannot*."
 [talk.trade-off]
 q = "Why not run Claude Code in plan mode on this repository?"
-a = "Then it cannot edit anything. The hook stops only the few commands that destroy data and leaves the work alone."
+a = "Then it *cannot edit anything*. The hook stops only the few commands that **destroy data** and leaves the work alone."
 [talk.failure]
 q = "The hook blocks a harmless grep for the word DROP TABLE. What now?"
-a = "Match the command, not a word anywhere in it, and test the script on real commands from the logs before you commit it."
+a = "**Match the command**, not a word anywhere in it, and test the script on *real commands* from the logs before you commit it."
 [talk.measure]
 q = "How do you know the hook works?"
-a = "Log every block with the command. Feed the script the commands that hurt you before, and check it exits with 2 on each."
+a = "*Log every block* with the command. Feed the script the commands that hurt you before, and check it **exits with 2** on each."
 
 [swap.format]
 from = "to stop the command"
 to = "to run the formatter after every edit"
-why = "Then it is a PostToolUse hook on Edit and Write: it runs after, and there is nothing to block."
+why = "Then it is a *PostToolUse hook* on Edit and Write: it runs after, and there is **nothing to block**."

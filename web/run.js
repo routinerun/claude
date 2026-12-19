@@ -1,7 +1,7 @@
 /* Runs the reader's code in a worker, against the stand-in model of code/harness.py and the tests of the incident.
    The page stays alive, and an endless loop is stopped after a few seconds. Taken from Algorithms' web/run.js. */
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v314.0.8/full/";
-const WORKER = `
+const PYTHON_WORKER = `
   const ready = (async () => {
     const { loadPyodide } = await import("${PYODIDE}pyodide.mjs");
     const py = await loadPyodide({ indexURL: "${PYODIDE}" });
@@ -26,7 +26,7 @@ const runner = (() => {
   // tell("loading" | "running"); resolves to { rows } | { error } | { slow } | { failed }
   return (source, tests, tell) => {
     if (!worker) {
-      worker = new Worker(address(WORKER), { type: "module" });
+      worker = new Worker(address(PYTHON_WORKER), { type: "module" });
       worker.onerror = () => end({ failed: true }, true);
       worker.onmessage = ({ data }) => { if (data.ready) { loaded = true; if (finish) { finish.tell("running"); watch(); } } else end(data, data.failed); };
     }

@@ -2,90 +2,90 @@
 
 [token]
 name = "Token"
-what = "The unit the model reads and writes and you pay for: a piece of a word."
-example = "An English page of 500 words is about 650 tokens. Prices are per million tokens."
+what = "The unit the model reads and writes and you *pay for*: a **piece of a word**."
+example = "An English page of 500 words is **about 650 tokens**. Prices are *per million tokens*."
 
 [context-window]
 name = "Context window"
-what = "All the tokens the model sees in one call: the system prompt, the tool definitions, the messages and the results so far. It is sent again on every turn."
-example = "A tool loop of 3 requests sends the question and the tool definitions 3 times."
+what = "All the tokens the model sees *in one call*: the system prompt, the tool definitions, the messages and the results so far. It is **sent again** on every turn."
+example = "A tool loop of 3 requests sends the question and the tool definitions **3 times**."
 
 [input-output]
 name = "Input and output tokens"
-what = "Input is everything you send; output is what the model writes, thinking included. Output costs several times more."
-example = "Claude Opus 5.5: $4 a million in, $20 a million out."
+what = "Input is everything you send; output is what the model writes, *thinking included*. Output costs **several times more**."
+example = "Claude Opus 5.5: *$4 a million in*, **$20 a million out**."
 
 [prompt-prefix]
 name = "Prefix"
-what = "The beginning of a request up to a cache breakpoint. The cache matches it exactly, byte for byte."
-example = "Tools + system prompt, the same in every request: a prefix. A date in the first line makes every prefix new."
+what = "The beginning of a request up to a *cache breakpoint*. The cache matches it exactly, **byte for byte**."
+example = "Tools + system prompt, the *same in every request*: a prefix. A date in the first line **makes every prefix new**."
 
 [cache-hit]
 name = "Cache hit"
-what = "The request found its prefix stored: usage shows those tokens in cache_read_input_tokens."
-example = "cache_read_input_tokens = 12000 means 12,000 tokens were read for a fraction of the price."
+what = "The request **found its prefix stored**: usage shows those tokens in cache_read_input_tokens."
+example = "cache_read_input_tokens = 12000 means *12,000 tokens were* read for a **fraction of the price**."
 
 [cache-ttl]
 name = "Cache life (TTL)"
-what = "How long a stored prefix waits for the next request: 5 minutes, or 1 hour for a higher write price. Each hit starts it again."
-example = "One request every 10 minutes misses a 5-minute cache every time."
+what = "How long a stored prefix waits for the next request: **5 minutes**, or 1 hour for a higher write price. Each hit *starts it again*."
+example = "One request every 10 minutes misses a 5-minute cache **every time**."
 
 [agent-loop]
 name = "Agent loop"
-what = "The model answers or asks for a tool; your code runs the tool and gives back the result; again, until the model answers."
-example = "Weather in Paris? → get_weather(Paris) → 18°C → \"18°C and clear\". Two requests."
+what = "The model answers or asks for a tool; *your code runs* the tool and gives back the result; again, **until the model answers**."
+example = "Weather in Paris? → get_weather(Paris) → 18°C → \"18°C and clear\". **Two requests**."
 
 [tool-call]
 name = "Tool call"
-what = "A model's request to run a function: a name and arguments as JSON. The model does not run it; your code does."
+what = "A model's request to run a function: a name and arguments as JSON. The model *does not run it*; **your code does**."
 example = "{\"type\": \"tool_use\", \"id\": \"toolu_01\", \"name\": \"get_weather\", \"input\": {\"city\": \"Paris\"}}"
 
 [client-tool]
 name = "Client tool"
-what = "A tool your code runs. Claude only asks; you run it and send back a tool_result."
+what = "A tool *your code runs*. **Claude only asks**; you run it and send back a tool_result."
 example = "get_weather in your code, calling your weather service."
 
 [server-tool]
 name = "Server tool"
-what = "A tool Anthropic runs inside the request, such as web search or code execution. No loop on your side."
-example = "web_search: the results are already in the answer."
+what = "A tool *Anthropic runs* inside the request, such as web search or code execution. **No loop** on your side."
+example = "web_search: the results are **already in the answer**."
 
 [parallel-calls]
 name = "Parallel tool calls"
-what = "Several tool_use blocks in one response. All their results go back together, in one user message."
-example = "Weather in Paris and in Oslo: two tool_use blocks, two tool_result blocks in the next message."
+what = "Several tool_use blocks in one response. All their results *go back together*, **in one user message**."
+example = "Weather in Paris and in Oslo: two tool_use blocks, **two tool_result blocks** in the *next message*."
 
 [json-schema]
 name = "JSON Schema"
-what = "A description of a JSON document: types, required fields, what else is allowed."
+what = "A description of a JSON document: types, **required fields**, what else is allowed."
 example = "{\"type\": \"object\", \"properties\": {\"qty\": {\"type\": \"integer\"}}, \"required\": [\"qty\"], \"additionalProperties\": false}"
 
 [progressive-disclosure]
 name = "Progressive disclosure"
-what = "Load little first and more only when it is needed: the name and description of a skill, then its body, then its files."
-example = "20 skills: about 2,000 tokens always; one skill's 4,000-token body only when it is used."
+what = "**Load little first** and more only when it is needed: the name and description of a skill, then its body, *then its files*."
+example = "20 skills: **about 2,000 tokens always**; one skill's 4,000-token body *only when* it is used."
 
 [memory-file]
 name = "Memory file"
-what = "A file Claude Code reads at the start of a session and keeps in context: CLAUDE.md and its relatives."
-example = "CLAUDE.md in the repository for the team, CLAUDE.local.md for yourself."
+what = "A file Claude Code reads at the *start of a session* and **keeps in context**: CLAUDE.md and its relatives."
+example = "CLAUDE.md in the repository **for the team**, CLAUDE.local.md *for yourself*."
 
 [permission-mode]
 name = "Permission mode"
-what = "How much Claude Code may do without asking: from asking for everything to asking for nothing."
-example = "plan: reads and plans, changes nothing. acceptEdits: edits files without asking."
+what = "How much Claude Code may do **without asking**: from asking for everything to *asking for nothing*."
+example = "plan: reads and plans, **changes nothing**. acceptEdits: edits files *without asking*."
 
 [hook-event]
 name = "Hook event"
-what = "A moment in Claude Code a hook can run at: before a tool, after a tool, when a session starts or stops."
-example = "PostToolUse with the matcher Edit|Write: after every edit of a file."
+what = "A moment in Claude Code a hook can run at: **before a tool**, after a tool, when a session *starts or stops*."
+example = "PostToolUse with the matcher Edit|Write: **after every edit** of a file."
 
 [cost-per-task]
 name = "Cost per task"
-what = "What a finished job costs, all requests and retries in. A cheap request that needs three tries is not cheap."
-example = "1 request at $0.02 against 3 requests at $0.01: the first is cheaper."
+what = "What a finished job costs, *all requests and retries* in. A cheap request that needs three tries **is not cheap**."
+example = "1 request at $0.02 against *3 requests at $0.01*: **the first is cheaper**."
 
 [knowledge-base]
 name = "Knowledge base"
-what = "The files of a Project in the Claude app. Claude reads them in every chat of the project."
+what = "The *files of a Project* in the Claude app. Claude reads them **in every chat** of the project."
 example = "features.md, pricing.md and faq.md in the project of a mobile app."

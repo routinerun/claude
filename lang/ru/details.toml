@@ -1,66 +1,66 @@
 [model]
 name = "model"
-what = "Какой Claude отвечает, по id, например claude-opus-5-5. От него зависят цена и пределы."
+what = "Какой Claude отвечает, *по id*, например claude-opus-5-5. От него зависят **цена и пределы**."
 
 [max-tokens]
 name = "max_tokens"
-what = "Сколько токенов модель может написать в этом ответе. Упрётся, и ответ оборвётся на полуслове со stop_reason max_tokens."
+what = "Сколько токенов модель может написать в этом ответе. Упрётся, и ответ **оборвётся на полуслове** со *stop_reason max_tokens*."
 
 [messages]
 name = "messages"
-what = "Разговор до сих пор: список {role, content}, user и assistant по очереди, первым user."
+what = "Разговор до сих пор: список {role, content}, user и assistant *по очереди*, **первым user**."
 
 [system]
 name = "system"
-what = "Постоянные инструкции запроса, отдельно от сообщений. Строка или список текстовых блоков."
+what = "**Постоянные инструкции** запроса, *отдельно от сообщений*. Строка или список текстовых блоков."
 
 [tools]
 name = "tools"
-what = "Функции, которые Claude может попросить: у каждой name, description и input_schema."
+what = "Функции, которые Claude **может попросить**: у каждой name, description и input_schema."
 
 [output-format]
 name = "output_config.format"
-what = "JSON Schema, которой должен следовать ответ: {\"type\": \"json_schema\", \"schema\": {...}}."
+what = "JSON Schema, которой **должен следовать ответ**: {\"type\": \"json_schema\", \"schema\": {...}}."
 
 [output-effort]
 name = "output_config.effort"
-what = "Насколько старается модель на этот запрос: low, medium, high, xhigh или max."
+what = "**Насколько старается модель** на этот запрос: low, medium, high, xhigh или max."
 
 [cache-control]
 name = "cache_control"
-what = "Точка кэша на блоке: всё до неё сохраняется для следующих запросов. {\"type\": \"ephemeral\"}, 5 минут, если ttl не говорит 1h."
+what = "Точка кэша на блоке: **всё до неё сохраняется** для следующих запросов. {\"type\": \"ephemeral\"}, *5 минут*, если ttl не говорит 1h."
 
 [stop-reason]
 name = "stop_reason"
-what = "Почему ответ закончился: end_turn (готово), tool_use (нужен инструмент), max_tokens (обрезан) и ещё несколько."
+what = "**Почему ответ закончился**: end_turn (готово), tool_use (нужен инструмент), *max_tokens (обрезан)* и ещё несколько."
 
 [usage]
 name = "usage"
-what = "Сколько запрос стоил в токенах: input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens."
+what = "**Сколько запрос стоил** в токенах: input_tokens, output_tokens, cache_creation_input_tokens, cache_read_input_tokens."
 
 [tool-use-block]
 name = "Блок tool_use"
-what = "В ответе: Claude просит инструмент. У блока есть id, имя инструмента и input."
+what = "В ответе: **Claude просит инструмент**. У блока есть id, имя инструмента и input."
 
 [tool-result-block]
 name = "Блок tool_result"
-what = "В следующем сообщении user: результат инструмента с tool_use_id, на который он отвечает."
+what = "В следующем сообщении user: **результат инструмента** с *tool_use_id*, на который он отвечает."
 
 [is-error]
 name = "is_error"
-what = "true у tool_result, когда инструмент упал. Тогда Claude знает, что в content ошибка, а не данные."
+what = "true у tool_result, когда **инструмент упал**. Тогда Claude знает, что в content *ошибка, а не данные*."
 
 [skill-md]
 name = "SKILL.md"
-what = "Файл skill: frontmatter с name и description, потом инструкции."
+what = "Файл skill: **frontmatter** с name и description, *потом инструкции*."
 
 [claude-md-file]
 name = "CLAUDE.md"
-what = "Инструкции, которые Claude Code читает в начале каждой сессии в этом репозитории."
+what = "Инструкции, которые Claude Code читает **в начале каждой сессии** *в этом репозитории*."
 
 [settings-json]
 name = ".claude/settings.json"
-what = "Настройки Claude Code для репозитория, общие через git: права, hooks, окружение."
+what = "Настройки Claude Code для репозитория, **общие через git**: *права, hooks, окружение*."
 
 [permission-rule]
 name = "Правило прав"
@@ -68,12 +68,12 @@ what = "Инструмент, а для Bash шаблон команды: Bash(n
 
 [hook-exit-code]
 name = "Код выхода hook"
-what = "0: дальше. 2: заблокировать вызов и отдать stderr Claude. Другой код: показать ошибку, вызов идёт дальше."
+what = "0: дальше. 2: **заблокировать вызов** и отдать stderr Claude. Другой код: показать ошибку, *вызов идёт дальше*."
 
 [project-instructions]
 name = "Инструкции проекта"
-what = "Постоянные инструкции Project в приложении Claude, читаются в начале каждого чата проекта."
+what = "*Постоянные инструкции* Project в приложении Claude, читаются **в начале каждого чата** проекта."
 
 [project-files]
 name = "Файлы проекта"
-what = "Документы, добавленные в Project. Их может читать каждый чат проекта."
+what = "Документы, *добавленные в Project*. Их может читать **каждый чат проекта**."

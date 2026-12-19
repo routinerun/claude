@@ -2,47 +2,47 @@ title = "The answer must be JSON, strictly by the schema"
 text = "Cafes email us their orders. We send each email to Claude and {t:another program reads the JSON} it returns and books the order. About {b:3 orders in 100} fail: {t:a field is missing} or the quantity comes as \"four\". The schema is simple: customer, items with sku and qty, a delivery date. Claude only {s-act:reads the email and answers}."
 
 [budget]
-broken = "2,000 orders a day, 3 in 100 fail to parse. How many orders a day need a person?"
-why = "2,000 × 3 / 100 = 60 orders a day by hand. With structured outputs the answer follows the schema, so these go to zero, apart from refusals and cut answers."
+broken = "2,000 orders a day, **3 in 100** fail to parse. How many orders a day *need a person*?"
+why = "2,000 × 3 / 100 = *60 orders a day* by hand. With structured outputs the answer follows the schema, so these **go to zero**, apart from refusals and cut answers."
 
 [feature]
-why = "Another program reads the answer, and it must match a schema: structured outputs. A prompt that asks for JSON is a request; a schema in output_config.format is a guarantee."
+why = "Another program reads the answer, and it must match a schema: structured outputs. A prompt that asks for JSON *is a request*; a schema in output_config.format **is a guarantee**."
 
 [where]
-why = "The schema is a field of the request, output_config.format, next to model and messages. Writing the schema into the system prompt only asks; a tool definition is for calling a function."
+why = "The schema is a **field of the request**, output_config.format, next to model and messages. Writing the schema into the system prompt *only asks*; a tool definition is for calling a function."
 
 [loop]
 steps = ["Your code sends the email and the schema in output_config.format.", "Claude writes the answer within the schema.", "The response has the JSON in a text block.", "Your code parses it and books the order."]
-why = "One request, one answer, and the parse at the end no longer fails on a missing field."
+why = "One request, one answer, and the parse at the end **no longer fails** on a missing field."
 
 [cond]
 refusal-or-cut = "Only when stop_reason is refusal or max_tokens."
 never = "Never: the JSON always matches the schema."
 long-email = "When the email is long."
 new-schema = "The first time a schema is used."
-why = "The grammar holds the answer to the schema, but a refusal or a cut answer can still break it. Check stop_reason before parsing. A new schema only adds a little latency the first time."
+why = "The grammar holds the answer to the schema, but *a refusal* or a cut answer can still break it. **Check stop_reason before parsing**. A new schema only adds a little latency the first time."
 
 [code]
-why = "The schema goes in output_config.format: {fact:json-output}. response_format is another vendor's name; tool_choice forces a tool and is not for answers."
+why = "The schema goes in **output_config.format**: {fact:json-output}. response_format is *another vendor's name*; tool_choice forces a tool and is not for answers."
 
 [cost]
-day = "2,000 emails a day, 1,500 tokens in and 150 out each, on Claude Opus 5.5 ({fact:opus-in}, {fact:opus-out}). What does a day cost?"
-why = "Input: 2,000 × 1,500 × $4 / 1M = $12. Output: 2,000 × 150 × $20 / 1M = $6. $18 a day, a little more with the format prompt the API adds. Less than one hour of the person who fixed 60 orders."
+day = "**2,000 emails a day**, 1,500 tokens in and *150 out each*, on Claude Opus 5.5 ({fact:opus-in}, {fact:opus-out}). What does a day cost?"
+why = "Input: 2,000 × 1,500 × $4 / 1M = $12. Output: 2,000 × 150 × $20 / 1M = $6. **$18 a day**, a little more with the format prompt the API adds. Less than *one hour* of the person who fixed 60 orders."
 
 [talk.why]
 q = "Why not ask for JSON in the prompt and retry when it fails?"
-a = "Every retry is paid, and some failures parse but are wrong, like \"four\" in a number field. The schema removes the whole class of errors."
+a = "*Every retry is paid*, and some failures parse but are wrong, like \"four\" in a number field. The schema removes the **whole class of errors**."
 [talk.trade-off]
 q = "Why not use a tool with a schema to get JSON?"
-a = "That is a trick from before structured outputs. Forcing a tool returns 400 on the newest models ({fact:forced-tool-400}), and a tool means the model wants an action, not an answer."
+a = "That is a trick from before structured outputs. Forcing a tool **returns 400** on the newest models ({fact:forced-tool-400}), and a tool means the model wants an action, *not an answer*."
 [talk.failure]
 q = "The JSON is valid but the sku is wrong. What now?"
-a = "A schema checks shape, not truth. Check the values against your catalogue in code, and send the email back for a person when a sku does not exist."
+a = "A schema checks **shape, not truth**. Check the values against your catalogue *in code*, and send the email back for a person when a sku does not exist."
 [talk.measure]
 q = "How do you know it works?"
-a = "Parse failures per day should drop to near zero. Count separately the refusals and max_tokens stops, and the orders rejected by your catalogue check."
+a = "Parse failures per day should drop to **near zero**. *Count separately* the refusals and max_tokens stops, and the orders rejected by your catalogue check."
 
 [swap.act]
 from = "reads the email and answers"
 to = "books the order itself in our system"
-why = "Then Claude must call your booking function: a tool, with strict: true on its schema. Structured outputs shape the answer, tools perform actions."
+why = "Then Claude must call your *booking function*: a tool, with strict: true on its schema. Structured outputs shape the answer, **tools perform actions**."

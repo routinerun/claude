@@ -11,6 +11,7 @@ from . import kb
 
 sys.path.insert(0, str(kb.CODE))
 from check import check_json  # noqa: E402
+from learncore import marks  # noqa: E402
 
 TALK = ["why", "trade-off", "failure", "measure"]
 UNITS = {"tok", "usd", "n", "min"}
@@ -123,8 +124,34 @@ def problem(pid):
     return out
 
 
+KINDS = {"f": "features", "term": "terms", "detail": "details", "place": "places"}
+PLAIN = {"name", "text", "q", "from", "to", "steps", "title"}    # drawn as they are: names, the statement with its own marks, options
+
+
+def texts(value, at):
+    """The marks of core/web/marks.js: **strong** and *light* key words, [words](kind-id) links to what exists.
+    A star of a command pattern, as in Bash(npm run test:*), is a star of its own: such a text keeps to strong marks,
+    since a light one would pair with it."""
+    if isinstance(value, dict):
+        return [x for k, v in value.items() if k not in PLAIN for x in texts(v, f"{at}.{k}")]
+    if isinstance(value, list):
+        return [x for i, v in enumerate(value) for x in texts(v, f"{at}[{i}]")]
+    if isinstance(value, str) and ":*)" in value:
+        if re.search(r"(?<!\*)\*[^*\s)][^*]*\*(?!\*)", value.replace(":*)", ":x)")):
+            return [f"{at}: a pattern star like :*) and a *light* mark pair up; keep to **strong** marks here"]
+        value = value.replace(":*)", ":x)")
+    return marks(value, at, lambda kind, name: kind in KINDS and name in kb.table(KINDS[kind]))
+
+
 def shared():
     out = []
+    for lang in kb.LANGS:
+        for f in sorted((kb.ROOT / "lang" / lang).glob("**/*.toml")):
+            if f.name != "page.toml":
+                said = kb.toml(f)
+                for x, v in said.items():
+                    if x not in PLAIN:
+                        out += texts(v, f"{f.relative_to(kb.ROOT / 'lang')}:{x}")
     for lang in kb.LANGS:
         for table, keys in TABLES.items():
             said = kb.toml(kb.ROOT / "lang" / lang / f"{table}.toml")

@@ -2,47 +2,47 @@ title = "Let it run the tests, never let it push"
 text = "Three of us use Claude Code on one repository. It {t:asks before every test run}, {b:about 25 times a day} each, and we click yes without reading. Last week it {t:pushed to main} after a yes nobody read. We want tests without asking and push {s-ask:never}, {b:in every mode}."
 
 [budget]
-prompts = "25 test prompts a day for each of 3 people. How many prompts a day does the team click?"
-why = "75 clicks a day. Prompts nobody reads are worse than none: they train people to click yes, which is how the push got through."
+prompts = "**25 test prompts** a day for each of *3 people*. How many prompts a day does the team click?"
+why = "*75 clicks a day*. Prompts nobody reads are worse than none: they train people to **click yes**, which is how the push got through."
 
 [feature]
-why = "Which commands run without asking and which never run: permission rules. They are enforced by Claude Code, not asked of the model."
+why = "Which commands run without asking and which never run: **permission rules**. They are *enforced by Claude Code*, not asked of the model."
 
 [where]
-why = "Rules in .claude/settings.json, committed, so the whole team gets them. CLAUDE.md can ask Claude not to push; only a deny rule makes sure."
+why = "Rules in .claude/settings.json, *committed*, so the whole team gets them. CLAUDE.md can ask Claude not to push; only a **deny rule makes sure**."
 
 [loop]
 steps = ["Claude wants to run a command.", "Claude Code checks the deny rules.", "Then ask, then allow.", "No rule matches: the permission mode decides."]
-why = "deny is checked first and wins: {fact:deny-wins}."
+why = "deny is **checked first** and wins: {fact:deny-wins}."
 
 [cond]
 deny-first = "deny wins over allow and over every mode."
 allow-first = "allow wins if the command is also in deny."
 mode-wins = "bypassPermissions lets everything run, deny rules too."
 last-wins = "The rule written last in the file wins."
-why = "A deny rule is the one thing no mode overrides. Modes ({fact:modes}) decide only what no rule covers."
+why = "A deny rule is the one thing **no mode overrides**. Modes ({fact:modes}) decide only what *no rule covers*."
 
 [code]
-why = "deny, not ask: ask still lets a tired yes through. Allowing a dry run does not forbid the real push; plan mode stops all edits, the tests too."
+why = "**deny, not ask**: ask still lets *a tired yes* through. Allowing a dry run does not forbid the real push; plan mode stops all edits, the tests too."
 
 [cost]
-week = "25 prompts a day for each of 3 people, 10 seconds each, 5 days. How many minutes a week do the prompts take?"
-why = "25 × 3 × 10 × 5 / 60 = 62.5 minutes a week. The allow rule gives that back; the deny rule protects main."
+week = "25 prompts a day for each of 3 people, *10 seconds each*, 5 days. How many **minutes a week** do the prompts take?"
+why = "25 × 3 × 10 × 5 / 60 = **62.5 minutes a week**. The allow rule gives that back; the deny rule *protects main*."
 
 [talk.why]
 q = "Why not write \"never push\" in CLAUDE.md?"
-a = "CLAUDE.md is an instruction the model reads; it usually follows it. A deny rule is checked by Claude Code before the command runs, every time."
+a = "CLAUDE.md is an instruction the model reads; it *usually follows it*. A deny rule is checked by Claude Code before the command runs, **every time**."
 [talk.trade-off]
 q = "Why not bypassPermissions and be done with prompts?"
-a = "It removes every prompt, the useful ones too. Allow what is safe and frequent, deny what must never happen, and keep asking for the rest."
+a = "It removes every prompt, **the useful ones too**. Allow what is *safe and frequent*, deny what must never happen, and keep asking for the rest."
 [talk.failure]
 q = "Claude pushes with git -C . push. Does the rule hold?"
-a = "A pattern matches a command as written. Deny the variants you know, and protect main on the server too: branch protection does not depend on the client."
+a = "A pattern matches a command *as written*. Deny the variants you know, and protect main on the server too: **branch protection** does not depend on the client."
 [talk.measure]
 q = "How do you know the rules are right?"
-a = "Count the prompts a day after the change, and look at what still asks: each one is a candidate for allow or deny."
+a = "Count the prompts a day after the change, and look at *what still asks*: each one is a candidate for **allow or deny**."
 
 [swap.ask]
 from = "never"
 to = "only after I confirm"
-why = "Then it is an ask rule, not deny: Claude Code asks each time, and the decision stays with a person."
+why = "Then it is **an ask rule**, not deny: Claude Code asks each time, and the decision *stays with a person*."

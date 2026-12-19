@@ -1,26 +1,26 @@
 [app-chat]
 name = "A message in a chat"
-what = "Typed or pasted into one conversation in the Claude app. Gone in the next chat."
+what = "Typed or pasted into one conversation in the Claude app. Gone in the **next chat**."
 
 [app-project]
 name = "A Project in the Claude app"
-what = "Instructions and files that every chat of the project starts with."
+what = "Instructions and files that **every chat** of the project starts with."
 
 [api-request]
 name = "A field of the API request"
-what = "A parameter of POST /v1/messages next to model and messages: output_config, tools, tool_choice."
+what = "A parameter of POST /v1/messages **next to model** and messages: output_config, tools, tool_choice."
 
 [api-system]
 name = "The system prompt"
-what = "The system field of the request: standing instructions and documents, sent with every request."
+what = "The system field of the request: standing instructions and documents, **sent with every request**."
 
 [api-messages]
 name = "The messages"
-what = "The conversation of the request: what the user said, what Claude answered, the tool results."
+what = "The conversation of the request: what the user said, what Claude answered, **the tool results**."
 
 [your-code]
 name = "Your code around the call"
-what = "The program that builds the request, reads the response and calls the API again."
+what = "The program that builds the request, reads the response and **calls the API again**."
 
 [tool-definition]
 name = "The tool definition"
@@ -28,16 +28,16 @@ what = "The name, description and input_schema of a tool in the tools field."
 
 [claude-md]
 name = "CLAUDE.md"
-what = "A file in the repository Claude Code reads at the start of every session."
+what = "A file in the repository Claude Code reads at the **start of every session**."
 
 [settings-json]
 name = ".claude/settings.json"
-what = "The settings of Claude Code for the repository: permissions, hooks. Enforced by Claude Code, not by the model."
+what = "The settings of Claude Code for the repository: permissions, hooks. *Enforced by Claude Code*, **not by the model**."
 
 [skill-folder]
 name = "A skill folder"
-what = "A folder with SKILL.md and its files, loaded when a task needs it."
+what = "A folder with SKILL.md and its files, loaded when a **task needs it**."
 
 [hook-script]
 name = "A hook script"
-what = "A command Claude Code runs on an event; its exit code can stop a tool call."
+what = "A command Claude Code runs on an event; its exit code can **stop a tool call**."

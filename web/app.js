@@ -49,8 +49,8 @@ const Sec = {
 redraw = () => route();
 
 /* ---------- the parts of a step ---------- */
-const plainBody = (table, id) => `<p>${esc(X[table]?.[id]?.what ?? "")}</p>${X[table]?.[id]?.example ? `<p class="soft"><code class="ex">${esc(X[table][id].example)}</code></p>` : ""}`;
-const featBody = (f) => `<p class="small soft">${esc(txt("surface." + D.features[f].surface))}</p><p>${esc(X.features?.[f]?.idea ?? "")}</p><p><b>${esc(txt("features.signs"))}</b> ${esc(X.features?.[f]?.signs ?? "")}</p><p><b>${esc(txt("features.why"))}</b> ${esc(X.features?.[f]?.why ?? "")}</p>`;
+const plainBody = (table, id) => `<p>${say(X[table]?.[id]?.what)}</p>${X[table]?.[id]?.example ? `<p class="soft"><code class="ex">${say(X[table][id].example)}</code></p>` : ""}`;
+const featBody = (f) => `<p class="small soft">${esc(txt("surface." + D.features[f].surface))}</p><p>${say(X.features?.[f]?.idea)}</p><p><b>${esc(txt("features.signs"))}</b> ${say(X.features?.[f]?.signs)}</p><p><b>${esc(txt("features.why"))}</b> ${say(X.features?.[f]?.why)}</p>`;
 const codeBlock = (code) => `<pre class="code"><code>${esc(code)}</code></pre>`;
 // The file with one line left out: the picture of the code question.
 const withGap = (pid) => {
@@ -59,27 +59,35 @@ const withGap = (pid) => {
   return `<p class="small soft">${esc(D.code[pid].file)}</p>` + codeBlock(part.map((l, i) => (from + i === at ? l.match(/^\s*/)[0] + "▢▢▢" : l).slice(cut)).join("\n"));
 };
 const testName = (pid, t) => W()[pid].tests?.[t] ?? t;
-const costLine = (pid, c) => `${esc(W()[pid].cost[c.id])} <b>${esc(fmt(c.answer, c.unit))}</b>`;
+const costLine = (pid, c) => `${say(W()[pid].cost[c.id])} <b>${esc(fmt(c.answer, c.unit))}</b>`;
 
 function ownBody(pid, step, live = false) {
-  const P = PROB[pid], w = W()[pid];
-  if (step === "budget") return `<h3>${esc(txt("own.estimates"))}</h3>${listOf(P.estimates.map((e) => `${esc(w.budget[e.id])} <b>≈ ${esc(fmt(e.answer, e.unit))}</b>`))}<p>${esc(w.budget.why)}</p>`;
-  if (step === "feature") return `<p class="chip">${esc(name("features", P.main))}</p><p>${esc(w.feature.why)}</p>`;
-  if (step === "where") return `<p class="chip">${esc(name("places", P.where.right))}</p><p class="soft">${esc(X.places?.[P.where.right]?.what ?? "")}</p><p>${esc(w.where.why)}</p>`;
-  if (step === "loop") return `<ol class="round">${w.loop.steps.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><p>${esc(w.loop.why)}</p>`;
-  if (step === "cond") return `<ul class="plain rules">${P.cond.options.map((r) => `<li class="${r === P.cond.right ? "on" : "off"}">${r === P.cond.right ? "✓" : "✗"} ${esc(w.cond[r])}</li>`).join("")}</ul><p>${esc(w.cond.why)}</p>`;
-  if (step === "code") return `${live && P.code.run ? codePanel(pid) : `<p class="small soft">${esc(txt("own.file"))}: <code>${esc(D.code[pid].file)}</code></p>${codeBlock(D.code[pid].fix)}`}<p>${esc(w.code.why)}</p>`;
-  if (step === "cost") return `<h3>${esc(txt("own.sums"))}</h3>${listOf(P.cost.map((c) => costLine(pid, c)))}<p>${esc(w.cost.why)}</p>${staleCost(pid) ? `<p class="small miss">${esc(txt("own.noask"))}</p>` : ""}`;
-  if (step === "talk") return TALK.map((k) => `<details class="qa"><summary>${esc(w.talk[k].q)}</summary><p>${esc(w.talk[k].a)}</p></details>`).join("")
-    + `<h3>${esc(txt("own.swaps"))}</h3>${Object.entries(P.swaps).map(([s, { fits }]) => `<p><b>«${esc(w.swap[s].from)}» → «${esc(w.swap[s].to)}»</b>: ${esc(txt(fits ? "own.fits" : "own.nofit"))}. ${esc(w.swap[s].why)}</p>`).join("")}`;
+  const P = PROB[pid], w = W()[pid], id = `${pid}-${step}`;
+  const ask = (body, at = id) => live ? asked(at, pid, step, body) : body;
+  if (step === "budget") return `<h3>${esc(txt("own.estimates"))}</h3>${listOf(P.estimates.map((e) => `${say(w.budget[e.id])}${ask(`<p><b>≈ ${esc(fmt(e.answer, e.unit))}</b></p>`, `${id}-${e.id}`)}`))}<p>${say(w.budget.why)}</p>`;
+  if (step === "feature") return ask(`<p class="chip">${esc(name("features", P.main))}</p><p>${say(w.feature.why)}</p>`);
+  if (step === "where") return ask(`<p class="chip">${esc(name("places", P.where.right))}</p><p class="soft">${say(X.places?.[P.where.right]?.what)}</p><p>${say(w.where.why)}</p>`);
+  if (step === "loop") return `<ol class="round">${w.loop.steps.map((x) => `<li>${say(x)}</li>`).join("")}</ol><p>${say(w.loop.why)}</p>`;
+  if (step === "cond") return ask(`<ul class="plain rules">${P.cond.options.map((r) => `<li class="${r === P.cond.right ? "on" : "off"}">${r === P.cond.right ? "✓" : "✗"} ${say(w.cond[r])}</li>`).join("")}</ul><p>${say(w.cond.why)}</p>`);
+  if (step === "code") return live && P.code.run ? `${codePanel(pid)}<p>${say(w.code.why)}</p>`
+    : ask(`<p class="small soft">${esc(txt("own.file"))}: <code>${esc(D.code[pid].file)}</code></p>${codeBlock(D.code[pid].fix)}<p>${say(w.code.why)}</p>`);
+  if (step === "cost") return `<h3>${esc(txt("own.sums"))}</h3>${listOf(P.cost.map((c) => live ? `${say(w.cost[c.id])}${ask(`<p><b>${esc(fmt(c.answer, c.unit))}</b></p>`, `${id}-${c.id}`)}` : costLine(pid, c)))}<p>${say(w.cost.why)}</p>${staleCost(pid) ? `<p class="small miss">${esc(txt("own.noask"))}</p>` : ""}`;
+  if (step === "talk") return TALK.map((k) => `<details class="qa"${live ? " open" : ""}><summary>${esc(w.talk[k].q)}</summary>${ask(`<p>${say(w.talk[k].a)}</p>`, `${id}-${k}`)}</details>`).join("")
+    + `<h3>${esc(txt("own.swaps"))}</h3>${Object.entries(P.swaps).map(([s, { fits }]) => `<p><b>«${esc(w.swap[s].from)}» → «${esc(w.swap[s].to)}»</b></p>${ask(`<p><b>${esc(txt(fits ? "own.fits" : "own.nofit"))}.</b> ${say(w.swap[s].why)}</p>`, `${id}-s-${s}`)}`).join("")}`;
   return "";
+}
+// A question shown with its answer asks first, with the options of its check. Known, it shows the answer at once.
+function asked(at, pid, step, body) {
+  if (knows(knownNow()[`${pid}-${step}`])) return body;
+  const pick = ownPick(pid, step, at, at + today());
+  return pick ? tryFirst(at, pick, body) : body;
 }
 function part(id, pid) {
   const s = spot(id);
   if (s.kind === "detail") return block(id, name("details", s.name), plainBody("details", s.name));
   if (s.kind === "term") return block(id, name("terms", s.name), plainBody("terms", s.name));
   if (s.kind === "place") return block(id, name("places", s.name), plainBody("places", s.name));
-  if (s.kind === "how") return block(id, txt("how.title"), `<p>${esc(txt(`step.${s.name}.how`))}</p>`);
+  if (s.kind === "how") return block(id, txt("how.title"), `<p>${say(txt(`step.${s.name}.how`))}</p>`);
   if (s.kind === "f") return block(id, name("features", s.name), featBody(s.name));
   return block(id, `${title(pid)}: ${sname(s.step)}`, ownBody(pid, s.step, true));
 }
@@ -92,7 +100,7 @@ function codePanel(pid) {
   const said = R.pid === pid && R.state ? `<p class="small soft">${esc(txt("own." + R.state))}</p>`
     : res?.slow ? `<p class="miss">${esc(txt("own.slow", { n: res.slow }))}</p>` : res?.failed ? `<p class="miss">${esc(txt("own.failed"))}</p>`
     : res?.error ? `<p class="miss">${esc(txt("own.error"))} <code>${esc(res.error)}</code></p>` : rows ? `<p><b>${esc(txt("own.passed", { n: rows.filter((r) => r.ok).length, all: rows.length }))}</b></p>` : "";
-  const tests = Object.keys(W()[pid].tests).map((t) => { const r = rows?.find((x) => x.name === t); return `<li class="${r ? (r.ok ? "ok" : "bad") : ""}">${r ? (r.ok ? "✓" : "✗") : "·"} ${esc(testName(pid, t))}${r && !r.ok && r.said ? `<br><code class="small">${esc(r.said)}</code>` : ""}</li>`; }).join("");
+  const tests = Object.keys(W()[pid].tests).map((t) => { const r = rows?.find((x) => x.name === t); return `<li class="${r ? (r.ok ? "ok" : "bad") : ""}">${r ? (r.ok ? "✓" : "✗") : "·"} ${say(testName(pid, t))}${r && !r.ok && r.said ? `<br><code class="small">${esc(r.said)}</code>` : ""}</li>`; }).join("");
   return `<p class="small soft">${esc(txt("own.edit"))}</p><textarea class="editor" id="ed" spellcheck="false" rows="${code.split("\n").length + 1}">${esc(code)}</textarea>
     <p class="tools"><button class="btn main" data-run>${esc(txt("own.run"))}</button><button class="btn" data-code="fix">${esc(txt("own.showfix"))}</button><button class="btn flat" data-code="start">${esc(txt("own.reset"))}</button></p>
     <div aria-live="polite">${said}</div><h3>${esc(txt("own.tests"))}</h3><ul class="plain tests">${tests}</ul>`;
@@ -163,7 +171,7 @@ function face(id) {
   if (s.kind === "detail") return D.details[n] && { name: name("details", n), ask: txt("ask.detail"), back: () => plainBody("details", n) };
   if (s.kind === "term") return D.terms[n] && { name: name("terms", n), ask: txt("ask.term"), back: () => plainBody("terms", n) };
   if (s.kind === "place") return D.places[n] && { name: name("places", n), ask: txt("ask.place"), back: () => plainBody("places", n) };
-  if (s.kind === "how") return D.steps[n]?.shared.includes("how") ? { name: sname(n), ask: txt("ask.how"), back: () => `<p>${esc(txt(`step.${n}.how`))}</p>` } : null;
+  if (s.kind === "how") return D.steps[n]?.shared.includes("how") ? { name: sname(n), ask: txt("ask.how"), back: () => `<p>${say(txt(`step.${n}.how`))}</p>` } : null;
   if (s.kind === "f") return D.features[n] && { name: name("features", n), ask: txt("ask.feature"), back: () => featBody(n) };
   if (s.step === "cost" && staleCost(s.pid)) return null;
   return { name: `${title(s.pid)}: ${sname(s.step)}`, ask: txt(`step.${s.step}.ask`), back: () => ownBody(s.pid, s.step) };
@@ -175,7 +183,7 @@ function home(id) {
   if (s.kind === "how") return `${D.path[0]}-${s.name}`;
   return id;
 }
-const textPick = (title, right, all, text, seed) => ({ kind: "pick", title, right, options: amongFour(right, all.filter((x) => x !== right), seed).map((v) => ({ v, label: text(v), long: true })) });
+const textPick = (title, right, all, text, seed) => ({ kind: "pick", title, right, options: amongFour(right, all.filter((x) => x !== right), seed).map((v) => ({ v, label: plain(text(v)), long: true })) });
 const namePick = (title, right, all, label, seed) => ({ kind: "pick", title, right, options: amongFour(right, all.filter((x) => x !== right), seed).map((v) => ({ v, label: label(v) })) });
 const sizes = (value, unit, seed) => ({ kind: "pick", title: txt("check.estimate"), right: value, options: amongFour(value, [0.01, 0.1, 10, 100].map((f) => +(value * f).toPrecision(3)), seed).map((v) => ({ v, label: fmt(v, unit) })) });
 const daily = (list) => list[today() % list.length];
@@ -193,17 +201,30 @@ function question(id) {
   return { ...q, ...ownQuestion(s.pid, s.step, seed) };
 }
 function ownQuestion(pid, step, seed) {
-  const P = PROB[pid], w = W()[pid], text = w.text;
-  if (step === "budget") { const e = daily(P.estimates); return { text, steps: [...words(pid, (k) => k === "b"), { ...sizes(e.answer, e.unit, seed), title: w.budget[e.id] }] }; }
-  if (step === "feature") return { text, steps: [...words(pid, (k) => k === "t"), { ...namePick(txt("ask.pick"), P.main, Object.keys(D.features), (x) => name("features", x), seed), why: w.feature.why }] };
-  if (step === "where") return { text, steps: [{ kind: "pick", title: txt("ask.where"), right: P.where.right, why: w.where.why, options: mixUp(P.where.options, seed).map((v) => ({ v, label: name("places", v), sub: X.places?.[v]?.what })) }] };
-  if (step === "loop") return { text, steps: [{ kind: "order", title: txt("ask.loop"), right: w.loop.steps, options: mixUp(w.loop.steps, seed) }] };
-  if (step === "cond") return { text, steps: [{ ...textPick(txt("ask.cond"), P.cond.right, P.cond.options, (r) => w.cond[r], seed), why: w.cond.why }] };
-  if (step === "code") return { figure: () => withGap(pid), steps: [{ kind: "pick", title: txt("ask.gap"), right: P.code.gap.trim(), why: w.code.why, options: mixUp([P.code.gap, ...P.code.wrong].map((l) => l.trim()), seed).map((v) => ({ v, code: v })) }] };
-  if (step === "cost") { const c = daily(P.cost); return { text, steps: [{ kind: "pick", title: w.cost[c.id], right: c.answer, why: w.cost.why, options: mixUp([c.answer, ...c.wrong], seed).map((v) => ({ v, label: fmt(v, c.unit) })) }] }; }
-  const kind = daily(TALK), others = D.path.filter((x) => x !== pid && W()[x].talk?.[kind]);
-  return { lead: w.talk[kind].q, steps: [textPick(txt("ask.talk"), pid, [pid, ...others], (x) => W()[x].talk[kind].a, seed),
-    ...Object.entries(P.swaps).map(([sw, { fits }]) => ({ kind: "pick", title: `«${w.swap[sw].from}» → «${w.swap[sw].to}». ${txt("ask.swap")}`, right: fits, why: w.swap[sw].why, options: [true, false].map((v) => ({ v, label: txt(v ? "own.fits" : "own.nofit") })) }))] };
+  const P = PROB[pid], w = W()[pid], text = w.text, pick = step === "talk" ? null : ownPick(pid, step, "", seed);
+  if (step === "budget") return { text, steps: [...words(pid, (k) => k === "b"), pick] };
+  if (step === "feature") return { text, steps: [...words(pid, (k) => k === "t"), pick] };
+  if (step === "loop") return { text, steps: [{ kind: "order", title: txt("ask.loop"), right: w.loop.steps.map(plain), options: mixUp(w.loop.steps.map(plain), seed) }] };
+  if (step === "code") return { figure: () => withGap(pid), steps: [pick] };
+  if (step !== "talk") return { text, steps: [pick] };
+  const kind = daily(TALK);
+  return { lead: w.talk[kind].q, steps: [ownPick(pid, step, `${pid}-talk-${kind}`, seed), ...Object.keys(P.swaps).map((sw) => ownPick(pid, step, `${pid}-talk-s-${sw}`, seed))] };
+}
+// The pick of a step, the same in the check and before an answer on the page; at names one part of the talk step.
+function ownPick(pid, step, at, seed) {
+  const P = PROB[pid], w = W()[pid], why = (t) => plain(t);
+  const one = (list) => list.find((x) => at.endsWith(`-${step}-${x.id}`)) ?? daily(list);
+  if (step === "budget") { const e = one(P.estimates); return { ...sizes(e.answer, e.unit, seed), title: plain(w.budget[e.id]) }; }
+  if (step === "feature") return { ...namePick(txt("ask.pick"), P.main, Object.keys(D.features), (x) => name("features", x), seed), why: why(w.feature.why) };
+  if (step === "where") return { kind: "pick", title: txt("ask.where"), right: P.where.right, why: why(w.where.why), options: mixUp(P.where.options, seed).map((v) => ({ v, label: name("places", v), sub: plain(X.places?.[v]?.what) })) };
+  if (step === "cond") return { ...textPick(txt("ask.cond"), P.cond.right, P.cond.options, (r) => w.cond[r], seed), why: why(w.cond.why) };
+  if (step === "code") return { kind: "pick", title: txt("ask.gap"), right: P.code.gap.trim(), why: why(w.code.why), options: mixUp([P.code.gap, ...P.code.wrong].map((l) => l.trim()), seed).map((v) => ({ v, code: v })) };
+  if (step === "cost") { const c = one(P.cost); return { kind: "pick", title: plain(w.cost[c.id]), right: c.answer, why: why(w.cost.why), options: mixUp([c.answer, ...c.wrong], seed).map((v) => ({ v, label: fmt(v, c.unit) })) }; }
+  if (step !== "talk") return null;
+  const sw = at.match(/-talk-s-(.+)$/)?.[1];
+  if (sw) { const { fits } = P.swaps[sw]; return { kind: "pick", title: `«${w.swap[sw].from}» → «${w.swap[sw].to}». ${txt("ask.swap")}`, right: fits, why: why(w.swap[sw].why), options: [true, false].map((v) => ({ v, label: txt(v ? "own.fits" : "own.nofit") })) }; }
+  const kind = at.match(/-talk-(.+)$/)[1], others = D.path.filter((x) => x !== pid && W()[x].talk?.[kind]);
+  return textPick(txt("ask.talk"), pid, [pid, ...others], (x) => W()[x].talk[kind].a, seed);
 }
 
 /* ---------- routing: every view has an address ---------- */

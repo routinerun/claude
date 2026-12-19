@@ -2,53 +2,53 @@ title = "Claude must get the weather through my function"
 text = "Our travel chat answers \"is it warmer in Paris or in Oslo?\". We gave Claude {t:our own get_weather function} as a tool, because {t:the weather comes from our service}, not from the model. For one city it works. For two cities the user gets {b:an empty answer}: our code calls the API twice and stops. Each request carries {b:about 900 tokens}. The weather service is {s-search:ours, inside our network}."
 
 [budget]
-requests = "Two cities, one tool call each, one after the other, then the answer. How many requests to the API?"
-why = "3: one that asks for Paris, one that asks for Oslo, one that answers. Every request sends the conversation so far again, so a loop of n tools costs n + 1 requests."
+requests = "Two cities, *one tool call each*, **one after the other**, then the answer. How many requests to the API?"
+why = "3: one that asks for Paris, one that asks for Oslo, one that answers. Every request sends the *conversation so far* again, so a loop of n tools costs **n + 1 requests**."
 
 [feature]
-why = "Claude must use your function on your service: a client tool. Claude asks with tool_use, your code runs it and sends tool_result back, until Claude answers."
+why = "Claude must use your function on your service: **a client tool**. Claude asks with tool_use, your code runs it and sends tool_result back, *until Claude answers*."
 
 [where]
-why = "The loop is your code: it reads stop_reason and calls the API again. The tool definition only says what the function takes; the system prompt cannot make your code call twice."
+why = "The **loop is your code**: it reads stop_reason and *calls the API again*. The tool definition only says what the function takes; the system prompt cannot make your code call twice."
 
 [loop]
 steps = ["Send the question with the tools.", "The response has stop_reason tool_use and a tool_use block.", "Run the function and send a tool_result with the same id, in a user message.", "Call the API again with the whole conversation.", "When stop_reason is not tool_use, show the text."]
-why = "The loop goes on while Claude asks for tools ({fact:tool-loop}). Two cities may take two turns, ten may take ten: the code must not count for Claude."
+why = "The loop goes on *while Claude asks* for tools ({fact:tool-loop}). Two cities may take two turns, ten may take ten: the code **must not count** for Claude."
 
 [cond]
 tool-use = "Call again while stop_reason is tool_use."
 end-turn = "Call again until stop_reason is end_turn."
 has-text = "Stop as soon as the response has a text block."
 first-block = "Call again while the first block of content is tool_use."
-why = "\"Until end_turn\" loops forever on max_tokens or a refusal. Claude often writes a line of text before the tool_use block, so the first block and \"has text\" both lie."
+why = "\"Until end_turn\" **loops forever** on max_tokens or a refusal. Claude often writes a line of text before the tool_use block, so the first block and \"has text\" *both lie*."
 
 [code]
-why = "while, not if: the code goes round as long as Claude asks for a tool. Each turn appends the assistant content and a user message with every tool_result."
+why = "**while, not if**: the code goes round as long as Claude asks for a tool. Each turn appends the assistant content and a user message with *every tool_result*."
 
 [tests]
-test_two_cities = "Paris, then Oslo, then the answer: three requests, and the user gets the answer."
-test_one_city = "One city: the result goes back with the tool_use_id it answers, then the answer."
-test_no_tool = "A greeting: no tool, one request."
-test_cut_short = "An answer cut at max_tokens: one request, no second call for a tool nobody asked for."
+test_two_cities = "Paris, then Oslo, then the answer: **three requests**, and the user gets the answer."
+test_one_city = "One city: the result goes back with the **tool_use_id** it answers, then the answer."
+test_no_tool = "A greeting: no tool, **one request**."
+test_cut_short = "An answer cut at max_tokens: one request, **no second call** for a tool nobody asked for."
 
 [cost]
-question = "Three requests of about 900 tokens in and 60 out each, on Claude Opus 5.5 ({fact:opus-in}, {fact:opus-out}). What does one two-city question cost?"
-why = "3 × (900 × $4 + 60 × $20) / 1M = $0.0144. The tool definitions and the question ride along in every request: a loop multiplies the input."
+question = "**Three requests** of about 900 tokens in and *60 out* each, on Claude Opus 5.5 ({fact:opus-in}, {fact:opus-out}). What does one two-city question cost?"
+why = "3 × (900 × $4 + 60 × $20) / 1M = **$0.0144**. The tool definitions and the question ride along in every request: a loop *multiplies the input*."
 
 [talk.why]
 q = "Why does Claude not call the weather service itself?"
-a = "A client tool runs in your code: Claude only says which function and with what. You keep the keys, the network and the decision to run it."
+a = "A client tool *runs in your code*: Claude only says which function and with what. **You keep the keys**, the network and the decision to run it."
 [talk.trade-off]
 q = "Why not ask for all cities in one tool call?"
-a = "You can make the tool take a list, and Claude can also ask for two tools in one response. Fewer turns, fewer requests. The loop must still handle whatever comes."
+a = "You can make the tool take a list, and Claude can also ask for two tools in one response. *Fewer turns*, fewer requests. The loop **must still handle** whatever comes."
 [talk.failure]
 q = "The loop never ends. What do you check?"
-a = "That the result actually goes back with the right tool_use_id, and put a ceiling on turns as the last fence. The AI agents section has a whole incident about it."
+a = "That the result actually goes back with the *right tool_use_id*, and put a **ceiling on turns** as the last fence. The AI agents section has a whole incident about it."
 [talk.measure]
 q = "How do you see the loop in production?"
-a = "Log each request: turn number, stop_reason, tools asked for, usage. Watch the share of questions that need more than three turns."
+a = "*Log each request*: turn number, stop_reason, tools asked for, usage. Watch the share of questions that need **more than three turns**."
 
 [swap.search]
 from = "ours, inside our network"
 to = "any public weather page on the web"
-why = "Then the server web search tool can do it without your function and without your loop. A client tool is for what only you can reach."
+why = "Then the *server web search tool* can do it without your function and without your loop. A client tool is for what **only you can reach**."

@@ -2,47 +2,47 @@ title = "Claude Code does not know how we run the tests"
 text = "In our web repository Claude Code runs {t:pnpm test, which never ends}: Vitest waits for changes. I stop it and type the right command {b:about twice a day}, and so does {t:everyone on the team}. Our rules, like money in cents, Claude learns {b:from scratch in each session}. These are {s-mine:rules of the project}, not my habits."
 
 [budget]
-file = "A CLAUDE.md of 50 lines, about 12 tokens a line, read at the start of every session. About how many tokens?"
-why = "About 600 tokens a session: cheap compared to a stuck test run or a wrong rule. Keep it short and specific; a long file is read every time too."
+file = "A CLAUDE.md of 50 lines, about *12 tokens a line*, read at the start of **every session**. About how many tokens?"
+why = "**About 600 tokens** a session: cheap compared to a stuck test run or a wrong rule. *Keep it short* and specific; a long file is read every time too."
 
 [feature]
-why = "Instructions for a repository that every session and every teammate should get: CLAUDE.md, committed with the code."
+why = "Instructions for a repository that every session and **every teammate** should get: CLAUDE.md, *committed with the code*."
 
 [where]
-why = "CLAUDE.md in the repository is read by Claude Code at the start of every session. A Project is the app, settings.json holds permissions and hooks, not instructions, and a skill loads only when needed."
+why = "CLAUDE.md in the repository is read by Claude Code at the **start of every session**. A Project is the app, settings.json holds permissions and hooks, not instructions, and a skill loads *only when needed*."
 
 [loop]
 steps = ["You start Claude Code in the repository.", "It reads CLAUDE.md and the files it imports.", "You ask for a change.", "Claude runs pnpm test -- --run and reads the result."]
-why = "The file is read once at the start and stays in context for the whole session."
+why = "The file is *read once* at the start and stays in context for the **whole session**."
 
 [cond]
 session-start = "At the start of every session in the repository."
 when-asked = "Only when you mention CLAUDE.md."
 every-file = "Every time Claude opens a file."
 once-ever = "Once, when you create it."
-why = "Memory files load at the start of the session: {fact:claude-md}."
+why = "Memory files load at the **start of the session**: {fact:claude-md}."
 
 [code]
-why = "The command that ends, with the reason next to it. \"pnpm test\" is the bug itself; \"ask me\" keeps you in the loop; watch mode never ends."
+why = "The command that ends, with the reason next to it. \"pnpm test\" is **the bug itself**; \"ask me\" keeps you in the loop; watch mode *never ends*."
 
 [cost]
-week = "5 days a week, 8 people, 2 minutes each a day to stop the stuck run and type the command. How many minutes a week does the team lose?"
-why = "5 × 8 × 2 = 80 minutes a week, for a line in a file. Plus the sessions where nobody noticed and Claude waited."
+week = "5 days a week, 8 people, *2 minutes each* a day to stop the stuck run and type the command. How many **minutes a week** does the team lose?"
+why = "5 × 8 × 2 = **80 minutes a week**, for a *line in a file*. Plus the sessions where nobody noticed and Claude waited."
 
 [talk.why]
 q = "Why not tell Claude in the chat each time?"
-a = "Each person, each session, forever. And Claude forgets it with the session. A line in CLAUDE.md is said once, for everyone."
+a = "Each person, each session, forever. And Claude *forgets it* with the session. A line in CLAUDE.md is **said once, for everyone**."
 [talk.trade-off]
 q = "Everything in CLAUDE.md, or keep it small?"
-a = "Small: it is read in every session. Commands and rules that apply everywhere go in; long docs go in their own file, imported with @path or read when needed."
+a = "Small: it is **read in every session**. Commands and rules that apply everywhere go in; long docs go in *their own file*, imported with @path or read when needed."
 [talk.failure]
 q = "Claude still runs pnpm test. What do you check?"
-a = "That the file is in the root of the repository and committed, that you started a new session, and that the line says what to run, not what not to run."
+a = "That the file is in the root of the repository and committed, that you started *a new session*, and that the line says **what to run**, not what not to run."
 [talk.measure]
 q = "How do you know the file helps?"
-a = "Count the sessions where you had to correct a command or a rule. /init gives a first version; trim it after a week of real sessions."
+a = "**Count the sessions** where you had to correct a command or a rule. /init gives a first version; *trim it* after a week of real sessions."
 
 [swap.mine]
 from = "rules of the project"
 to = "my own habits, like answering in Russian"
-why = "Then they belong in CLAUDE.local.md or in your user memory, not in the file the whole team reads."
+why = "Then they belong in **CLAUDE.local.md** or in your user memory, not in the file the *whole team* reads."

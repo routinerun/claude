@@ -5,7 +5,7 @@ Run: python3 -m claude.build
 import sys
 
 from . import kb  # first: it finds core/
-from learncore import check_words, glue, head, say  # noqa: E402
+from learncore import check_words, glue, head, routine, say, worker  # noqa: E402
 
 WEB, OUT = kb.ROOT / "web", kb.ROOT / "dist"
 TABLES = ("features", "terms", "details", "places")
@@ -30,7 +30,7 @@ def data():
     site = kb.table("site")
     facts = {k: {**f, "checked": f["checked"].isoformat(), "stale": kb.stale(f)} for k, f in kb.table("facts").items()}
     return {
-        "section": {"key": site["key"], "site": site["url"], "sync": site["sync"], "privacy": site.get("privacy")},
+        "section": {"key": site["key"], "site": site["url"], "sync": site["sync"], "privacy": site.get("privacy"), **routine(site)},
         "lang": langs, "path": path, "steps": kb.table("steps"), "facts": facts,
         "problems": {pid: {**kb.problem(pid), "cost": kb.costs(pid)} for pid in path},
         "code": {pid: kb.code(pid) for pid in path},
@@ -50,6 +50,7 @@ def build(out=OUT):
     page = glue(page, everything, [WEB / "run.js", WEB / "app.js"], [WEB / "style.css"])
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(page, encoding="utf-8")
+    worker(out, kb.table("site"))
     return out / "index.html"
 
 
